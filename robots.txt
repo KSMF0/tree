@@ -1,0 +1,9 @@
+# these only read the title and the picture of a shared link
+User-agent: WhatsApp
+User-agent: facebookexternalhit
+User-agent: TelegramBot
+User-agent: Twitterbot
+Allow: /
+
+User-agent: *
+Disallow: /

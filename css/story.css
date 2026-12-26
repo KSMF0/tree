@@ -1,0 +1,75 @@
+/* صفحتا تاريخنا وديرتنا. القيم من fz.css وما يتكرر في الموقع من site.css */
+
+/* ---------- النسب إلى الجذور ---------- */
+.chain{margin-block-start:var(--fz-space-4);font-size:min(var(--fz-text-lg),9.6vw);line-height:1.9;max-inline-size:52rem;text-wrap:balance} /* نص متصل بلون واحد كما على لافتات الشجرة */
+@media (min-width:900px){.chain{font-size:var(--fz-text-xl)}}
+
+/* ---------- من فوزان إلى الفروع ---------- */
+.trunk-line .chips{justify-content:center;padding-block-start:var(--fz-space-2)}
+.trunk-line .chip{inline-size:auto;padding-inline:var(--fz-space-3)}
+.trunk-line .ladder__top{display:grid;justify-items:center}
+.trunk-line .drop{inline-size:2px;block-size:var(--fz-space-3);background:var(--fz-fg)}
+.trunk-line .ladder>div:not([class]){display:grid;justify-items:center;align-content:start}
+
+/* ---------- قسم مطوي يُفتح بالضغط على عنوانه ---------- */
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:var(--fz-space-4);padding-block:var(--fz-space-6);cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .icon{inline-size:2rem;block-size:2rem}
+.fold[open]>summary .icon{transform:rotate(180deg)}
+.fold__title{font-weight:700;line-height:var(--fz-leading-heading)}
+.fold>.chapters{padding-block-end:var(--fz-space-6)}
+@media (hover:hover){.fold>summary:hover .fold__title{color:var(--fz-fg-muted)}}
+
+/* ---------- الفصول ----------
+   قاعدة نصوص التاريخ كلها: العنوان والسنة وما يبحث عنه القارئ بلون بارز، وأول الكلام أكبر، والباقي بلون النص.
+   ويفصل بين الفصول الفراغ لا الخطوط، إلا أقوال الكتب المستقلة فلها خطوطها على الشاشة الواسعة */
+main:where(:not(.app-page)) :is(h2,h3),.fold__title{color:var(--fz-mark)} /* لا تصيب أول التطبيق و«المزيد»، فهذه الصفحة تبدأ من تحتهما (js/app-go.js) */
+.chapters:not([data-strip])>.chapter{border-block-start:0;padding-block:var(--fz-space-5);gap:var(--fz-space-3)}
+.chapters:not([data-strip])>.chapter:first-child{padding-block-start:0}
+.chapters:not([data-strip])>.chapter:last-child{padding-block-end:0}
+.band__head+.chapters:not([data-strip]){margin-block-start:var(--fz-space-6)}
+.chapters:not([data-strip])>.chapter>h3{font-size:var(--fz-text-xl)}
+.first{font-size:var(--fz-text-lg);line-height:1.6}
+span.first{display:block;margin-block-end:var(--fz-space-3)}
+.story .first{text-wrap:balance}
+.key{color:var(--fz-mark);font-weight:700}
+.year{display:block;color:var(--fz-mark);font-size:var(--fz-text-2xl);line-height:1.3}
+/* صورة الفصل من الحافة إلى الحافة في الجوال، وتحت عنوانه بجانب الكلام على الشاشة الواسعة */
+@media (max-width:899.98px){.chapter--shot>.shot{margin-inline:calc(var(--fz-gutter)*-1);margin-block-start:var(--fz-space-2)}.chapter--shot figcaption{padding-inline:var(--fz-gutter)}
+  .band:has(>.chapters>.chapter--shot:last-child){padding-block-end:0}} /* صورة في آخر أرضها تنتهي بها الأرض */
+.vista img{aspect-ratio:3/2;object-fit:cover}
+@media (min-width:900px){
+  .chapters:not([data-strip])>.chapter{gap:var(--fz-space-7);padding-block:var(--fz-space-6)}
+  .chapter--shot{grid-template-rows:auto 1fr}
+  .chapters>.chapter--shot{row-gap:var(--fz-space-5)}
+  .chapter--shot>.story{grid-area:1/2/span 2}
+  .chapter--shot>.shot{grid-area:2/1;align-self:start}
+  .chapter--shot img{aspect-ratio:5/4;object-fit:cover;object-position:var(--at)}
+  .vista img{aspect-ratio:3/1}
+  .year{font-size:var(--fz-text-3xl)}
+}
+@media (min-width:1200px){.chapters:not([data-strip])>.chapter>h3{font-size:var(--fz-text-2xl);line-height:1.3}} /* قبلها يضيق العمود عن العنوان */
+
+/* ---------- سنوات متسلسلة ----------
+   خط أفقي من الأقدم في اليمين إلى الأحدث في اليسار، ومن كل سنة عليه معيّن وسطر رفيع بجانبه كلامها.
+   في الجوال يُسحب بالإصبع من طرف الشاشة إلى طرفها، وعلى الشاشة الواسعة تظهر السنوات كلها معًا: واحدة فوق الخط وواحدة تحته */
+.line{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fz-space-4);padding-block-start:var(--fz-space-7)}
+.line__track li{position:relative;display:grid;gap:var(--fz-space-1);align-content:start;padding-inline:var(--fz-space-3) var(--fz-space-4)}
+.line__track b{color:var(--fz-mark);font-size:var(--fz-text-xl);line-height:1.3;white-space:nowrap}
+.line__track span{font-size:var(--fz-text-sm);line-height:1.65;text-wrap:pretty}
+.line__track li::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;inline-size:1px;background:var(--fz-line-strong)}
+.line__track li::after{content:"";position:absolute;z-index:1;inset-block-start:-.5rem;inset-inline-start:-.4375rem;inline-size:.875rem;block-size:.875rem;background:var(--fz-bg);border:2px solid var(--fz-accent);transform:rotate(45deg);transition:background-color var(--fz-dur) var(--fz-ease)}
+.line__track li.is-on::after{background:var(--fz-now)} /* يمتلئ لكل سنة ظهرت كاملة */
+.line .arrows{display:none}
+@media (max-width:1099.98px){
+  .line__track{display:flex;padding-inline:calc(var(--fz-gutter) + .625rem) var(--fz-gutter);scroll-padding-inline:calc(var(--fz-gutter) + .625rem);scroll-snap-type:x mandatory}
+  .line__track li{flex:none;inline-size:clamp(9rem,41vw,15rem);margin-block-start:.625rem;padding-block-start:var(--fz-space-4);border-block-start:2px solid var(--fz-accent);scroll-snap-align:start}
+}
+@media (min-width:600px) and (max-width:1099.98px){.line.is-long .arrows{display:flex}}
+@media (min-width:1100px){
+  .line__track{display:grid;grid-template-columns:repeat(calc(var(--n) + 1),minmax(0,1fr));overflow:visible;margin-inline:0;padding-inline:.625rem 0}
+  .line__track::before{content:"";grid-row:2;grid-column:1/-1;block-size:2px;background:var(--fz-accent)}
+  .line__track li{grid-row:3;grid-column:var(--i)/span 2;padding-block-start:var(--fz-space-4)}
+  .line__track li:nth-child(odd){grid-row:1;padding-block:0 var(--fz-space-5)}
+  .line__track li:nth-child(odd)::after{inset-block:auto -.5rem}
+}

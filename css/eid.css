@@ -1,0 +1,75 @@
+/* نافذة الفيديو وصفحة العيد. نافذة الفيديو تستعملها الرئيسية ولوحة التحكم أيضًا */
+.player{display:grid;gap:var(--fz-space-2);inline-size:100%}
+.player__box{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--fz-ink)}
+.player__box img,.player__box video,.player__box iframe{position:absolute;inset:0;display:block;inline-size:100%;block-size:100%;border:0;object-fit:cover}
+.player__box video{object-fit:contain}
+.player__box iframe{inset:0 auto auto 0;transform-origin:0 0} /* مشغّل درايف أوسع من النافذة ثم يُصغَّر من زاويتها (player.js) */
+.player__press{position:absolute;inset:0;inline-size:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+/* الصورة كلها تُضغط، والزر في زاويتها السفلى صغير حتى لا يغطيها */
+.player__go{position:absolute;inset-block-end:var(--fz-space-3);inset-inline-start:var(--fz-space-3);display:inline-flex;align-items:center;gap:var(--fz-space-2);min-block-size:2.75rem;padding-inline:var(--fz-space-3) var(--fz-space-4);background:var(--fz-now);color:var(--fz-on-now);font-size:var(--fz-text-sm);font-weight:700;line-height:1.4;transition:background-color var(--fz-dur-fast) var(--fz-ease)}
+.player__go svg{inline-size:1.25rem;block-size:1.25rem;fill:currentColor}
+.player__press:focus-visible{outline:0}
+.player__press:focus-visible .player__go{outline:3px solid var(--fz-ink);outline-offset:0;background:var(--fz-paper)}
+.player__press:active .player__go{background:var(--fz-paper);transition-duration:0s}
+.player__box iframe:focus-visible,.player__box video:focus-visible{outline-offset:-2px}
+.player__name{position:absolute;inset-block-start:0;inset-inline:0;padding:var(--fz-space-3) var(--fz-space-4);color:var(--fz-paper);font-weight:700;line-height:1.5}
+.player figcaption{font-size:var(--fz-text-sm);line-height:1.6;color:var(--fz-fg-muted)}
+@media (min-width:900px){.player__go{inset-block-end:var(--fz-space-4);inset-inline-start:var(--fz-space-4);min-block-size:var(--fz-target)}.player__name{padding:var(--fz-space-5);font-size:var(--fz-text-lg)}}
+@media (hover:hover){.player__press:hover .player__go{background:var(--fz-paper)}}
+
+/* ---------- صفحة العيد ---------- */
+.eid-soon{display:grid;gap:var(--fz-space-1) var(--fz-space-6);margin-block-start:var(--fz-space-3);padding-block-start:var(--fz-space-4);border-block-start:var(--fz-border) solid var(--fz-line)}
+.is-app .eid-soon:first-child{margin-block-start:0;padding-block-start:0;border:0} /* لا شيء فوقه في التطبيق لأن العنوان في الشريط */
+.eid-soon h2{font-size:var(--fz-text-lg)}
+@media (min-width:900px){
+  .eid-soon{grid-template-columns:auto minmax(0,1fr);align-items:baseline}
+}
+
+.eids{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fz-space-8);padding-block-end:var(--fz-space-8)}
+.eid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fz-space-6);scroll-margin-block-start:calc(var(--safe-t) + var(--fz-space-8))}
+/* الكلام في البداية والفيديو في النهاية، والروابط تحت الكلام وفي الجوال تحت الفيديو */
+.eid__top{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fz-space-5)}
+.eid__say{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fz-space-4);align-content:center;container-type:inline-size}
+.eid__year{font-size:min(40cqi,9rem);line-height:.95;white-space:nowrap} /* على قدر عموده، فلا يصل إلى الفيديو الذي بجانبه في شاشة صغيرة ولا في لوحة التحكم */
+.eid__year:focus{outline:0} /* رقم يستقبل القراءة لا عنصر يُضغط */
+.eid__title{font-size:var(--fz-text-lg);font-weight:700;line-height:1.5}
+.eid__facts{line-height:1.7;text-wrap:balance}
+.eid__facts:empty{display:none}
+.eid__film.is-empty{display:grid;place-content:center;justify-items:center;aspect-ratio:16/9}
+.eid__words{display:grid;gap:var(--fz-space-5)}
+.eid__program{display:grid;gap:var(--fz-space-2);align-content:start}
+.eid__program li{padding-block:var(--fz-space-2);line-height:1.6}
+.eid__program li+li{border-block-start:var(--fz-border) solid var(--fz-line)}
+/* الأول بعرض السطر، والباقي اثنان في السطر */
+@media (max-width:599.98px){.eid__links{display:grid;grid-template-columns:1fr 1fr}.eid__links .fz-btn{padding-inline:var(--fz-space-2)}.eid__links>:is(:first-child,:last-child:nth-child(even)){grid-column:1/-1}}
+@media (min-width:900px){
+  .eid__top--film{grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto auto;gap:var(--fz-space-5) var(--fz-space-7);align-content:center}
+  .eid__top--film .eid__say{align-self:end}
+  .eid__top--film>:is(.player,.eid__film){grid-area:1/2/span 2;align-self:center}
+  .eid__year{font-size:min(48cqi,11rem)}
+  .eid__top--film .eid__links{display:grid;align-self:start}
+  .eid__words--two{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--fz-space-7)}
+}
+
+.eid-olds{border-block-end:var(--fz-border) solid var(--fz-line)}
+.eid--old{display:block;border-block-start:var(--fz-border) solid var(--fz-line);scroll-margin-block-start:0}
+.eid--old>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--fz-space-4);min-block-size:6rem;cursor:pointer;list-style:none}
+.eid--old>summary::-webkit-details-marker{display:none}
+.eid--old .eid__year{font-size:var(--fz-text-4xl);line-height:1.2}
+.eid__brief{font-size:var(--fz-text-sm);line-height:1.5;color:var(--fz-fg-muted)}
+.eid--old[open] .eid__brief{visibility:hidden}
+/* علامة + تصير − عند الفتح */
+.eid__open{position:relative;inline-size:1.5rem;block-size:1.5rem}
+.eid__open::before,.eid__open::after{content:"";position:absolute;inset:calc(50% - 1px) 0;background:var(--fz-fg)}
+.eid__open::after{inset:0 calc(50% - 1px)}
+.eid--old[open] .eid__open::after{content:none}
+.eid__in{display:grid;gap:var(--fz-space-5);padding-block:var(--fz-space-2) var(--fz-space-7)}
+@media (min-width:900px){.eid--old .eid__year{font-size:6rem}.eid--old>summary{gap:var(--fz-space-6);min-block-size:8rem}.eid__brief{font-size:var(--fz-text-md)}}
+@media (hover:hover){.eid--old>summary:hover .eid__year{color:var(--fz-fg-muted)}}
+
+/* في الرئيسية */
+.eid-card{display:grid;gap:var(--fz-space-5)}
+.eid-card__text{display:grid;gap:var(--fz-space-3);justify-items:start;align-content:center}
+@media (min-width:900px){.eid-card{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--fz-space-7);align-items:center}}
+.eid-bye{text-align:center;text-wrap:balance}
+.band>.eid-bye{font-size:min(var(--fz-h2),11vw)}

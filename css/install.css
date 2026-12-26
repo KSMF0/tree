@@ -1,0 +1,75 @@
+/* خطوات إضافة الموقع إلى الجوال */
+.steps__in{display:grid;gap:var(--fz-space-5);padding-block:0 calc(var(--fz-space-7) + var(--safe-b))}
+.steps__in>*{inline-size:100%;max-inline-size:44rem}
+.steps__lang{display:grid;grid-template-columns:1fr 1fr;gap:var(--fz-space-2)}
+.steps{counter-reset:step}
+.steps li{counter-increment:step;display:grid;grid-template-columns:2.25rem minmax(0,1fr) 3.5rem;align-items:center;gap:var(--fz-space-3);padding-block:var(--fz-space-3)}
+.steps li:not(.steps__shot)+li{border-block-start:var(--fz-border) solid var(--fz-line)}
+.steps li::before{content:counter(step,arabic-indic);color:var(--fz-mark);font-size:var(--fz-text-3xl);font-weight:700;line-height:1}
+.steps__say{display:grid;gap:var(--fz-space-1);justify-items:start}
+.steps__say p{font-size:var(--fz-text-lg);line-height:1.5;text-wrap:pretty}
+.steps__say .fz-muted{font-size:var(--fz-text-sm)}
+.steps bdi{display:inline-block}
+/* رسم الزر نفسه كما يراه في جواله */
+.steps__pic{display:grid;place-items:center;inline-size:3.5rem;block-size:3.5rem;background:var(--fz-fill);color:var(--fz-mark)}
+.steps__pic .icon{inline-size:2rem;block-size:2rem}
+.steps__pic--dots .icon{stroke-width:3.5;stroke-linecap:round}
+.steps__pic img{display:block;inline-size:100%;block-size:100%}
+.steps__one{display:grid;justify-items:center;gap:var(--fz-space-5);padding-block:var(--fz-space-6);text-align:center}
+.steps__one .fz-btn{min-inline-size:min(100%,18rem)}
+.steps__else{display:grid;gap:var(--fz-space-3);justify-items:start;margin-block-start:var(--fz-space-5)}
+.steps__else p{font-size:var(--fz-text-sm);line-height:1.7;color:var(--fz-fg-muted);text-wrap:pretty}
+.steps__end{display:flex;align-items:center;gap:var(--fz-space-3);margin-block-start:var(--fz-space-3);font-size:var(--fz-text-lg);line-height:1.5}
+.steps__end img{display:block;border-radius:22%}
+
+/* صورة ما يظهر في الآيفون بخطه وزواياه، وموضع الضغط فيها ذهبي */
+.steps .steps__shot{grid-template-columns:2.25rem minmax(0,1fr)}
+.steps__shot .steps__say{justify-items:stretch;max-inline-size:24rem}
+.steps__shot .steps__say p{font-size:var(--fz-text-md)}
+.ph{overflow:hidden;padding:.375rem;border-radius:1.25rem;background:color-mix(in srgb,var(--fz-ink) 9%,var(--fz-paper));color:var(--fz-ink);font:400 1.0625rem/1.25 -apple-system,system-ui,"Segoe UI",sans-serif;font-kerning:auto;text-align:start}
+.ph b{font-weight:600}
+.ph i{display:block;block-size:.375rem;border-radius:1rem;background:color-mix(in srgb,var(--fz-ink) 16%,var(--fz-paper))}
+.ph__on{background:var(--fz-gold);color:var(--fz-on-now)}
+.ph__row{display:flex;align-items:center;gap:.75rem;min-block-size:3rem;padding-inline:.875rem;border-radius:.875rem}
+.ph__row--ghost{min-block-size:.75rem}
+.ph__row--ghost i{inline-size:44%;margin-inline-start:2.25rem}
+.ph--rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(5.5rem,1fr);gap:.25rem;padding-block:.75rem .625rem;text-align:center}
+.ph--rounds>span{display:grid;justify-items:center;align-content:start;gap:.5rem}
+.ph--rounds i{inline-size:60%;margin-block-start:.375rem}
+.ph--rounds b{font-size:1rem;white-space:nowrap}
+.ph__round{display:grid;place-items:center;flex:none;inline-size:3rem;block-size:3rem;border-radius:50%}
+.ph__round:not(.ph__on){background:color-mix(in srgb,var(--fz-ink) 8%,transparent);color:color-mix(in srgb,var(--fz-ink) 50%,var(--fz-paper))}
+.ph--form{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.375rem;padding:.625rem;font-size:1rem;text-align:center}
+.ph--form .ph__round{inline-size:2.5rem;block-size:2.5rem}
+.ph__pill{display:grid;place-items:center;min-block-size:2.75rem;padding-inline:1.125rem;border-radius:2rem}
+.ph__site{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-block-size:3rem;margin-inline:.25rem;padding-block-start:.375rem;border-block-start:1px solid color-mix(in srgb,var(--fz-ink) 14%,transparent)}
+.ph__site img{display:block;border-radius:22%}
+.ph__switch{display:grid;justify-items:end;flex:none;inline-size:3.25rem;block-size:1.75rem;padding:.125rem;border-radius:1rem;background:var(--fz-deep)}
+.ph__switch::before{content:"";inline-size:1.875rem;border-radius:1rem;background:var(--fz-paper)}
+
+/* السهم فوق زر سفاري: الصفحة بطول الشاشة وما فوق السهم وحده ينزل. ولون html هو ما يظهر تحت شريط سفاري */
+:root:has(>.is-aimed){background:var(--fz-deep)}
+.is-aimed{block-size:100dvh;overflow:hidden}
+.is-aimed main{flex:1 1 0;min-block-size:0;overflow-y:auto;overscroll-behavior:contain}
+.is-aimed .head::after{opacity:1}
+.is-aimed .top{padding-block:var(--fz-space-3) var(--fz-space-4)}
+.is-aimed .steps__in{gap:var(--fz-space-4);padding-block-end:var(--fz-space-6)}
+.is-aimed .steps li{padding-block:var(--fz-space-2)}
+.aim{position:relative;flex:none;block-size:7.25rem;background:var(--fz-bg);color:var(--fz-fg);cursor:default}
+.aim p{position:absolute;inset-block:0;left:calc(var(--at) + 2.75rem);display:flex;align-items:center;gap:var(--fz-space-2);font-size:min(var(--fz-text-2xl),11.25vw);font-weight:700;line-height:1.3;white-space:nowrap}
+.aim--end p{left:auto;right:calc(100% - var(--at) + 2.75rem)}
+.aim__key{inline-size:2.25rem;block-size:2.25rem;color:var(--fz-gold)}
+.aim__key--dots{stroke-width:3.5;stroke-linecap:round}
+.is-turned{transform:scaleX(-1)}
+.aim__way{position:absolute;inset-block:var(--fz-space-3) var(--fz-space-1);left:var(--at);inline-size:2.5rem;margin-left:-1.25rem;color:var(--fz-gold)}
+.aim__arrow{display:block;block-size:100%;animation:aim 1s ease-in-out infinite alternate}
+.aim__arrow .icon{display:block;inline-size:100%;block-size:100%;stroke-width:5.5}
+@keyframes aim{from{transform:translateY(-.5rem)}to{transform:none}}
+/* الزر في وسط الشريط: الكلام فوق السهم لأن ما بجانبه لا يتسع */
+.aim--mid p{inset:var(--fz-space-1) 0 auto;justify-content:center}
+.aim--mid .aim__way{inset-block-start:3.75rem}
+
+/* في الحاسب: رمز تفتح به كاميرا الجوال هذه الصفحة */
+.steps__code{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);align-items:center;gap:var(--fz-space-6)}
+.steps__code canvas{display:block;inline-size:100%;block-size:auto}
+@media (max-width:599.98px){.steps__code{grid-template-columns:minmax(0,15rem)}}

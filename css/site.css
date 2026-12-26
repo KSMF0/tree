@@ -1,0 +1,552 @@
+/* أنماط موقع أسرة الفوزان. القيم كلها من fz.css (نظام التصميم) ولا خط هنا من خارجه، والألوان في أول الملف. */
+
+/* الثيم الغامق: يتبادل اللونان مكانيهما في الموقع كله بما فيه الزخرفة. يُفعّل بكتابة data-theme="dark" في وسم html */
+:root[data-theme="dark"]{--fz-paper:#2B2724;--fz-ink:#EEEDE8}
+
+/* ---------- ألوان الموقع ---------- */
+/* أربعة ألوان اختارها صاحب الموقع: أبيض الهوية وأسودها كما هما في fz.css، ومعهما أخضر النخل للأقسام الغامقة والأزرار، والذهبي لما يُضاء أو يُختار وللأزرار على الأخضر.
+   accent لون الزر و on ما يُكتب فوقه، و mark لون الرقم أو العبارة البارزة، و now لما هو مختار أو قادم.
+   و tree-* لأجزاء الشجرة: درجات من الألوان الأربعة، فاتح كل جزء و -dark غامقه. وما يُرسم خارج الصفحات يأخذها من هنا: js/tree-view.js و js/share-image.js و tree-studio */
+:root{
+  --fz-deep:#1D3A2E;  /* أخضر النخل */
+  --fz-gold:#E3B778;  /* الذهبي */
+  --fz-now:var(--fz-gold); --fz-on-now:#2B2724;
+  --tree-leaf:#D3DDC9; --tree-girl:#F3D7AC; --tree-girl-dark:#4A3620; --tree-wood:#E6C793; --tree-sand:#EADBC0; --tree-sand-dark:#6A5940;
+  --tree-house:#E8C68E; --tree-root:#E8CC9A; --tree-ribbon:#F3F1EA; --tree-night:#EED2A2;
+}
+:root,.fz-diagonal>:first-child{--fz-accent:var(--fz-deep);--fz-on:var(--fz-paper);--fz-mark:var(--fz-deep)}
+.fz-inverse,.fz-diagonal{--fz-accent:var(--fz-gold);--fz-on:var(--fz-on-now);--fz-mark:var(--fz-gold)}
+.fz-inverse{--fz-bg:var(--fz-deep)}
+.fz-diagonal{background:var(--fz-deep)}
+.fz-seam>.fz-peaks{color:var(--fz-deep)}
+/* التحويم للفأرة وحدها لأن أثره يعلق بعد اللمس، والضغط يظهر في الحال */
+.fz-btn,.fz-btn:hover{background:var(--fz-accent);border-color:var(--fz-accent);color:var(--fz-on)}
+.fz-btn--secondary,.fz-btn--secondary:hover{background:transparent;color:var(--fz-accent)}
+@media (hover:hover){
+  .fz-btn:hover{background:color-mix(in srgb,var(--fz-accent) 86%,var(--fz-fg));border-color:color-mix(in srgb,var(--fz-accent) 86%,var(--fz-fg))}
+  .fz-btn--secondary:hover{background:var(--fz-fill);border-color:var(--fz-accent)}
+}
+.fz-btn:active{background:color-mix(in srgb,var(--fz-accent) 74%,var(--fz-fg));border-color:color-mix(in srgb,var(--fz-accent) 74%,var(--fz-fg));transition-duration:0s}
+.fz-btn--secondary:active{background:var(--fz-line);border-color:var(--fz-accent)}
+.fz-btn:disabled,.fz-btn[aria-disabled="true"]{background:var(--fz-fill);border-color:var(--fz-line);color:var(--fz-fg-muted)}
+/* من أوقف الحركة في جهازه تقف له كلها. وقاعدة fz.css لا تشمل ما قبل العنصر وما بعده */
+@media (prefers-reduced-motion:reduce){::before,::after{transition:none!important;animation:none!important}}
+
+/* ---------- أطراف الجوال ---------- */
+/* الصفحة تصل إلى حواف الشاشة كلها، وما يُقرأ أو يُضغط يبتعد عن النتوء والزوايا وخط الرجوع في أسفل الآيفون. والقيم صفر في غيره */
+:root{--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-x:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--fz-gutter:max(calc(1.25*var(--bar)),var(--safe-x))}
+@media (min-width:600px){:root{--fz-gutter:max(2rem,var(--safe-x))}}
+@media (min-width:900px){:root{--fz-gutter:max(3rem,var(--safe-x))}}
+
+/* ---------- من كبّر خط متصفحه أو كبّر الصفحة ---------- */
+/* يكبر له الكلام الذي يقرؤه كله، وتقف العناوين والمسافات عند قدرها من عرض الشاشة فلا تخرج كلمة منها.
+   وما يقف في شريط ثابت (رأس الصفحة وشريطا التطبيق ورأس اللوحة) مقاسه من bar لا من rem: يكبر ما اتسع له العرض، فيبقى كله في الشاشة ويبقى أكثرها للقراءة. ومن لم يكبّر شيئًا لا يتغير عليه شيء */
+:root{--bar:min(1rem,max(4.45vmin,min(16px,5.6vmin)));--fz-text-lg:min(1.5rem,11.5vw);--fz-text-xl:min(1.75rem,12vw);--fz-text-2xl:min(2.25rem,12.6vw);--fz-space-3:min(.75rem,4.2vw);--fz-space-4:min(1rem,5.6vw);--fz-space-5:min(1.5rem,8.4vw);--fz-space-6:min(2rem,11.2vw);--fz-space-7:min(3rem,16.8vw)}
+@media (min-width:1100px){:root{--bar:min(1rem,1.46vw)}:is(.tools,.tool--full,.add,.hint,.origin,.card__close){--bar:min(1rem,4.45vmin)}}
+:is(.head,.a-top,.app-top,.tools,.tool--full,.add,.hint,.origin){--fz-target:calc(3*var(--bar));--fz-text-sm:calc(1.125*var(--bar));--fz-space-1:calc(.25*var(--bar));--fz-space-2:calc(.5*var(--bar));--fz-space-3:calc(.75*var(--bar))}
+:is(.head__in,.a-top__in,.app-top,.look){font-size:calc(1.25*var(--bar))}
+:is(.back,.a-back,.app-step,.app-tabs,.tools,.tool--full,.card__close,.arrows) .icon,.menu>summary .icon{inline-size:calc(1.5*var(--bar));block-size:calc(1.5*var(--bar))}
+
+/* ---------- مقاسات الهيكل ---------- */
+/* head-h ارتفاع الرأس الثابت بلا ما خلف الساعة، وكل ما يثبت أو يقف تحته يُحسب منه. و top-size أكبر عنوان صفحة، و h2 عناوين الأقسام على قدره */
+:root{--head-h:calc(3.5*var(--bar));--top-size:7rem;--fz-h2:var(--fz-text-2xl)}
+@media (min-width:900px){:root{--head-h:calc(4.5*var(--bar));--top-size:clamp(7.5rem,min(11.5vw,24svh),13rem);--fz-h2:var(--fz-text-3xl)}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-block-start:calc(var(--head-h) + var(--safe-t));-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent} /* ضغطتان متتابعتان على زر لا تكبّران الصفحة، ولا يومض مربع رمادي حول ما يُضغط */
+body{min-block-size:100dvh;display:flex;flex-direction:column}
+main{flex:1 0 auto;background:var(--fz-bg)} /* الورق هنا لا في body: لون html يظهر في الآيفون بعد آخر الصفحة تحت شريط سفاري، ويتغيّر في js/site.js و js/tree-page.js */
+p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-inline-size:0}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:0}
+button{cursor:pointer}
+a{text-decoration:none} /* الروابط هنا أزرار وصفوف فلا يُرسم تحتها خط */
+.who{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em} /* اسم داخل نص يفتح مكانه في الشجرة */
+canvas{display:block}
+[hidden]:not([hidden="until-found"]){display:none!important}
+.sr-only{position:absolute;inline-size:1px;block-size:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;inset-block-start:0;inset-inline-start:0;z-index:20;padding:var(--fz-space-3) var(--fz-space-5);background:var(--fz-fg);color:var(--fz-bg);clip-path:inset(50%)}
+.skip:focus{clip-path:none}
+.icon{inline-size:1.5rem;block-size:1.5rem;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+
+/* ---------- الرأس والتذييل ---------- */
+/* الأقسام كلها في سطر في وسط الرأس على الشاشات الواسعة، وفي زر «القائمة» على ما دونها */
+/* الرأس ثابت أعلى الشاشة بلون مصمت، ولونه يصل إلى ما خلف الساعة في الآيفون. وخطه يظهر حين تمر الصفحة من تحته (js/back.js) */
+.head{position:sticky;inset-block-start:0;z-index:12;padding-block-start:var(--safe-t);background:var(--fz-bg)}
+.head::after{content:"";position:absolute;inset-inline:0;inset-block-end:0;block-size:var(--fz-border);background:var(--fz-line);opacity:0}
+.head.is-over:not(.fz-inverse)::after,.page-tree .head::after,.head:has(~.form-page)::after{opacity:1}
+.head__in{display:flex;align-items:center;justify-content:space-between;column-gap:var(--fz-space-2);block-size:var(--head-h)}
+.head__start{position:relative;display:flex;align-items:center;gap:var(--fz-space-2);min-inline-size:0}
+/* سهم الرجوع إلى الموضع الذي جاء منه الزائر، يكتبه js/back.js. الكلمة وحدها حيث يضيق الرأس، ومعها اسم الصفحة حيث يتسع */
+.back{display:flex;align-items:center;gap:var(--fz-space-1);flex:none;min-block-size:var(--fz-target);min-inline-size:var(--fz-target);margin-inline-start:calc(var(--fz-space-2)*-1);padding-inline:var(--fz-space-1) var(--fz-space-3);color:var(--fz-accent);font-size:var(--fz-text-sm);font-weight:700;line-height:1.4;white-space:nowrap;transition:background-color var(--fz-dur-fast) var(--fz-ease)}
+.back__to{display:none}
+
+@media (max-width:359.98px){.back{padding-inline:var(--fz-space-1)}.back__word{display:none}}
+@media (min-width:1100px){.page-tree .back__to{display:inline}}
+@media (min-width:1560px){.back__to{display:inline}body:not(.page-tree) .back{position:absolute;inset-inline-end:calc(100% + var(--fz-space-4));margin:0}} /* في الهامش خارج المحتوى فلا يتحرك الشعار من مكانه */
+.head__logo{--fz-logo-w:calc(6*var(--bar));flex:none;margin-inline-start:calc(var(--fz-logo-w)*-.1)} /* فراغ الشعار داخل صندوقه فيقف الرسم على حد النص */
+.nav{display:none;gap:var(--fz-space-1)}
+.nav a{display:grid;place-items:center;min-inline-size:var(--fz-target);min-block-size:var(--fz-target);padding-inline:var(--fz-space-3);font-size:var(--fz-text-sm);white-space:nowrap;transition:background-color var(--fz-dur-fast) var(--fz-ease)}
+.nav a[aria-current],.menu__list a[aria-current]{background:var(--fz-now);color:var(--fz-on-now);font-weight:700} /* الصفحة الحالية كتلة مصمتة */
+.menu{margin-inline-start:auto}
+.menu>summary{display:flex;align-items:center;gap:var(--fz-space-2);min-block-size:var(--fz-target);padding-inline:var(--fz-space-3);margin-inline-end:calc(var(--fz-space-3)*-1);font-weight:700;cursor:pointer;list-style:none}
+.menu>summary::-webkit-details-marker{display:none}
+.menu[open]>summary{background:var(--fz-accent);color:var(--fz-on);margin-inline-end:0}
+.menu__list{font-size:var(--fz-text-md);max-block-size:calc(100dvh - var(--head-h) - var(--safe-t));overflow:auto;overscroll-behavior:contain;position:absolute;inset-inline:0;inset-block-start:100%;background:var(--fz-bg);border-block:var(--fz-border-strong) solid var(--fz-fg)}
+.menu__list .fz-container{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--fz-space-4);padding-block:var(--fz-space-3)}
+.menu__list a{display:flex;align-items:center;min-block-size:3.5rem;padding-inline:var(--fz-space-3);margin-inline:calc(var(--fz-space-3)*-1)}
+@media (min-width:600px){.menu__list .fz-container{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1100px){.head__in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.head__logo{--fz-logo-w:calc(8*var(--bar))}.nav{display:flex;grid-column:2}.menu{display:none}} /* الشعار في عمود والأقسام في عمود الوسط */
+
+@media (max-width:1559.98px){.back+.head__logo{--fz-logo-w:calc(6*var(--bar));margin-inline-start:0}} /* يتسع عمود الشعار لهما معًا */
+/* في الرئيسية يظهر شعار الرأس بعد أن يخفت الشعار الكبير */
+.head__logo--late{opacity:0;visibility:hidden;transition:opacity var(--fz-dur) linear}
+.is-past .head__logo--late{opacity:1;visibility:visible}
+
+.foot{padding-block:var(--fz-space-7) calc(var(--fz-space-7) + var(--safe-b))}
+.foot__in{display:grid;gap:var(--fz-space-5);justify-items:start}
+.foot__logo{--fz-logo-w:10rem;margin-inline-start:calc(var(--fz-logo-w)*-.1)}
+.foot__nav{display:grid;grid-template-columns:repeat(4,auto);gap:0 min(var(--fz-space-6),9vw);justify-content:start}
+.foot__nav :is(a,button){display:flex;align-items:center;min-block-size:var(--fz-target);min-inline-size:min(var(--fz-target),13.4vw);font-size:min(var(--fz-text-sm),5vw)} /* أربعة في السطر مهما كبّر الزائر خط متصفحه، فلا تتسع الصفحة عن الشاشة */
+.foot__credit{font-size:var(--fz-text-sm);line-height:1.7;text-wrap:balance}
+.foot__small{display:flex;gap:var(--fz-space-5)}
+.foot__small a,.far a{display:grid;place-items:center;min-block-size:var(--fz-target);font-size:var(--fz-text-xs);color:var(--fz-fg-muted)}
+/* «المصادر» في التطبيق: خافتة آخر صفحتي تاريخنا وديرتنا ولا مكان لها غيرهما */
+.far{display:none}
+.is-app .far{display:grid;justify-items:center;margin:0}
+@media (min-width:900px){
+  .foot__in{grid-template-columns:auto 1fr;column-gap:var(--fz-space-8);align-items:center}
+  .foot__logo{--fz-logo-w:14rem;grid-row:span 2}
+  .foot__nav{display:flex;flex-wrap:wrap}
+  .foot__nav :is(a,button){min-inline-size:0}
+}
+
+/* ---------- عناصر مشتركة ---------- */
+.band{padding-block:var(--fz-space-7)}
+@media (min-width:900px){.band{padding-block:var(--fz-space-8)}}
+.band__head{display:grid;gap:var(--fz-space-2);align-content:start}
+.band__head p,main :is(h1,h2,h3){text-wrap:balance}
+.crest-gap-start>.band{padding-block-start:0}
+.lead{font-size:var(--fz-text-lg);line-height:1.6;text-wrap:pretty}
+.row{display:flex;flex-wrap:wrap;gap:var(--fz-space-3)}
+.stack{display:grid;gap:var(--fz-space-4);justify-items:start;align-content:start}
+/* صفحة لم تصل ملفاتها كلها: سطر وزر في أولها (js/app.js)، ولا يُقال فيها إن شيئًا لا يوجد */
+.short{display:grid;gap:var(--fz-space-4);justify-items:center;padding:var(--fz-space-6) var(--fz-gutter);text-align:center}
+.short p{max-inline-size:var(--fz-measure);font-weight:700;text-wrap:balance}
+.is-short :is(.news__none,.wheel.is-empty,#form-root>[role=status]:only-child){display:none}
+/* عنوان وفي طرف سطره زرّا السابق والتالي */
+.across{display:flex;align-items:center;justify-content:space-between;gap:var(--fz-space-2);min-block-size:var(--fz-target)}
+.arrows{display:flex;gap:var(--fz-space-2)}
+.arrows button{--fz-target:calc(3*var(--bar));display:grid;place-items:center;inline-size:var(--fz-target);block-size:var(--fz-target);padding:0;border:var(--fz-border-strong) solid var(--fz-fg);background:none}
+.arrows button:disabled{border-color:var(--fz-line);color:var(--fz-line-strong);cursor:default}
+.fz-btn{text-align:center}
+.fz-hint,.card p,.fz-prose{text-wrap:pretty}
+/* حافة القمم والغامق فوق: يدور التكوين كله ١٨٠ درجة كما في المرجع */
+.seam-turn{transform:rotate(180deg)}
+.fz-seam>.fz-notch{top:-1px}
+.fz-seam>.fz-peaks{bottom:-1px}
+.crest-gap-end{padding-block-end:calc(clamp(6rem,17vw,14rem)/2 + var(--fz-space-6))}
+.crest-gap-start{padding-block-start:calc(clamp(6rem,17vw,14rem)/2 + var(--fz-space-6))}
+
+/* خانة البحث */
+.finder{position:relative}
+.finder .fz-input,.finder__list,.chosen{font-size:min(var(--fz-text-md),7.4vw)} /* من كبّر الخط يرى ما يكتبه والأسماء تحته */
+.finder .fz-input{inline-size:100%;background:var(--fz-bg);border-width:var(--fz-border-strong);border-color:var(--fz-fg)}
+.finder .fz-input::-webkit-search-cancel-button{display:none}
+.finder__list{position:absolute;inset-inline:0;inset-block-start:calc(100% - var(--fz-border-strong));z-index:10;max-block-size:min(24rem,52dvh);overflow:auto;overscroll-behavior:contain;border:var(--fz-border-strong) solid var(--fz-fg);background:var(--fz-bg)}
+.finder__row{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--fz-space-2);align-items:baseline;padding:var(--fz-space-2) var(--fz-space-4);min-block-size:var(--fz-target);line-height:1.5;cursor:pointer;border-block-start:var(--fz-border) solid var(--fz-line)}
+.finder__row:first-child{border-block-start:0}
+.finder__row small{grid-column:1/-1;font-size:min(var(--fz-text-xs),5.9vw);color:var(--fz-fg-muted)}
+.finder__row[aria-selected="true"]{background:var(--fz-now);color:var(--fz-on-now)}
+.finder__row[aria-selected="true"] small{color:inherit}
+.finder__none{padding:var(--fz-space-3) var(--fz-space-4);font-size:var(--fz-text-xs);line-height:1.6;color:var(--fz-fg-muted);border-block-start:var(--fz-border) solid var(--fz-line)}
+.finder__none:first-child{border-block-start:0}
+
+/* حين يضيء الاسم تنقلب ألوان ما حوله */
+.land__sky,.stage{transition:background-color var(--fz-dur) linear,color var(--fz-dur) linear}
+
+/* ---------- أقسام الصفحات ---------- */
+.split{display:grid;gap:var(--fz-space-5)}
+@media (min-width:900px){.split{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--fz-space-7)}}
+
+/* أعمدة الفروع: صف لكل فرع والعدد في آخر العمود */
+.bars{display:grid;font-size:min(var(--fz-text-md),7vw)}
+.bars>*{display:grid;grid-template-columns:min(8.5rem,49%) minmax(0,1fr);align-items:center;min-block-size:var(--fz-target);padding:0;border:0;background:none;text-align:start}
+.bars .bars__name{line-height:1.4;font-weight:700}
+.bars__track{display:flex;align-items:center;gap:var(--fz-space-2);padding-inline-end:min(3rem,16.5vw)}
+.bars__track i{block-size:.75rem;background:var(--fz-accent);flex:none}
+.bars__track b{font-weight:400;line-height:1}
+
+.call{border-block-start:var(--fz-border) solid var(--fz-line)}
+.call__in{display:grid;gap:var(--fz-space-4);justify-items:start}
+@media (min-width:900px){.call__in{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--fz-space-7)}}
+
+/* ---------- صفحة الشجرة ---------- */
+.page-tree{block-size:100dvh;overflow:hidden}
+.page-tree main{flex:1 1 0;min-block-size:0}
+.page-tree .head__in{max-inline-size:none}
+@media (min-width:900px){.page-tree{--fz-gutter:max(var(--fz-space-5),var(--safe-x))}}
+
+/* الشجرة تملأ ما تحت الرأس، والبحث والبطاقة فوقها ولا يظهران إلا عند الحاجة */
+.work{position:relative;block-size:100%;touch-action:pan-x pan-y} /* إصبعان على البطاقة لا تكبّران الصفحة، فالتكبير للشجرة وحدها */
+.stage{position:absolute;inset:0;overflow:hidden}
+.stage,.tools,.tool--full,.add{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} /* إطالة الضغط لا تحدد نصًا */
+.stage canvas{position:absolute;inset:0;inline-size:100%;block-size:100%}
+.stage canvas:focus-visible{outline-offset:-4px}
+.stage canvas.is-pressed{outline:0}
+.side{position:absolute;inset:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);pointer-events:none}
+.side>*{pointer-events:auto}
+.side__find{display:none;position:relative;z-index:1;padding:var(--fz-space-2) var(--fz-gutter) var(--fz-space-4);background:var(--fz-bg);border-block-end:var(--fz-border) solid var(--fz-line)}
+.is-finding .side__find,.is-stats .side__find,.is-choosing .side__find{display:block}
+.side__find .fz-field{gap:var(--fz-space-1)}
+.side__find label{line-height:2.25rem}
+.side__find .card__close{position:absolute;inset-block-start:var(--fz-space-1);inset-inline-end:var(--fz-gutter)}
+.work:not(.is-finding) .side__find .card__close{display:none}
+.card{grid-row:2;align-self:end;max-block-size:min(56%,30rem);overflow:auto;overscroll-behavior:contain;background:var(--fz-bg);border-block-start:var(--fz-border-strong) solid var(--fz-fg);padding:var(--fz-space-3) var(--fz-gutter) max(var(--fz-space-5),var(--safe-b))}
+
+/* الأدوات مربع واحد في الزاوية: التكبير وبجانبه الحفظ وتحته البحث، والإحصائيات تحتها كلها، وصيغ الحفظ تُفتح بجانبه. وملء الشاشة وحده في الزاوية التي فوقه */
+.tools{--low:max(var(--fz-space-3),var(--safe-b));position:absolute;z-index:4;inset-block-end:var(--low);inset-inline-end:var(--fz-gutter);display:grid;grid-template-columns:repeat(2,var(--fz-target));gap:var(--fz-space-2);pointer-events:none}
+.tools>*{pointer-events:auto}
+#z-all{grid-area:1/1/auto/-1} #z-in{grid-area:2/1} #z-out{grid-area:3/1} #save{grid-area:2/2} #find{grid-area:3/2} #stats{grid-area:4/1/auto/-1}
+.tool{display:grid;place-items:center;min-inline-size:var(--fz-target);min-block-size:var(--fz-target);padding:0 var(--fz-space-2);border:var(--fz-border) solid var(--fz-line-strong);border-radius:0;background:var(--fz-bg);font-size:var(--fz-text-sm);line-height:1.4;transition:background-color var(--fz-dur-fast) var(--fz-ease)}
+.tool--word{font-weight:700;padding-inline:var(--fz-space-1)}
+.tool--full{position:absolute;z-index:4;inset-block-start:var(--fz-space-3);inset-inline-end:var(--fz-gutter)}
+.add{position:absolute;z-index:4;inset-block-start:var(--fz-space-3);inset-inline-start:var(--fz-gutter);padding:0 var(--fz-space-4);font-size:var(--fz-text-sm);line-height:1.4} /* الإضافة إلى الشجرة في الزاوية المقابلة لملء الشاشة */
+.has-card .add{display:none}
+.tool--full .icon:last-child,.is-full .tool--full .icon:first-child{display:none}
+.is-full .tool--full .icon:last-child{display:block}
+.is-full .hint,.is-full .origin{display:none}
+.is-full .head{position:absolute;visibility:hidden} /* لا display:none، حتى يبقى ما خلف الساعة في الآيفون بلون الرأس */
+.tool[aria-expanded="true"]{background:var(--fz-now);border-color:var(--fz-now);color:var(--fz-on-now)}
+.save{--fz-text-xs:min(1rem,5.2vw);--room:calc(100dvh - max(var(--app-top),var(--head-h) + var(--safe-t)) - var(--app-bottom) - var(--low) - var(--fz-space-2));position:absolute;inset-block-end:0;inset-inline-end:calc(100% + var(--fz-space-2));inline-size:min(17rem,calc(100vw - 6.5*var(--bar)));max-block-size:var(--room);overflow:auto;overscroll-behavior:contain;font-size:min(var(--fz-text-md),6.4vw);background:var(--fz-bg);color:var(--fz-fg);border:var(--fz-border-strong) solid var(--fz-fg)}
+.save button{display:grid;inline-size:100%;min-block-size:3.75rem;align-content:center;padding:var(--fz-space-2) var(--fz-space-4);border:0;background:none;text-align:start;line-height:1.5}
+.save button+button{border-block-start:var(--fz-border) solid var(--fz-line)}
+.save small{font-size:var(--fz-text-xs);color:var(--fz-fg-muted)}
+.save[aria-busy] button{cursor:progress;color:var(--fz-fg-muted)}
+.save__said{padding:var(--fz-space-2) var(--fz-space-4);border-block-start:var(--fz-border-strong) solid var(--fz-fg);font-size:var(--fz-text-sm);font-weight:700;line-height:1.6}
+
+/* الإرشاد فوق الشجرة، وسطر من جمعها على الأرض الغامقة في الزاوية. كلاهما للشجرة كاملة فقط. والسطر توقيع صغير بطلب المستخدم، فهو وحده دون أصغر نص في الموقع */
+.hint,.origin{position:absolute;z-index:3;font-size:min(var(--fz-text-xs),5.6vw);line-height:1.6}
+.hint{inset-block-start:var(--fz-space-2);inset-inline:calc(var(--fz-gutter) + 6.75rem) calc(var(--fz-gutter) + var(--fz-target) + var(--fz-space-2));text-align:center;text-wrap:balance;pointer-events:none} /* بين الزرين */
+.origin{font-size:min(.75rem,3.75vw);inset-block-end:max(var(--fz-space-2),var(--safe-b));inset-inline-start:var(--fz-gutter);max-inline-size:calc(100% - 2*var(--fz-gutter) - 2*var(--fz-target) - var(--fz-space-2) - var(--fz-space-4));color:var(--fz-bg);text-wrap:balance;transition:opacity var(--fz-dur) linear}
+.origin.is-off{opacity:0;visibility:hidden}
+.origin .who{text-decoration:none}
+.tip{position:absolute;z-index:4;pointer-events:none;padding:var(--fz-space-1) var(--fz-space-3);background:var(--fz-fg);color:var(--fz-bg);font-size:var(--fz-text-xs);line-height:1.6;white-space:nowrap}
+@media (max-width:899.98px){.has-card .tools,.has-card .hint,.page-tree:not(.is-full) .has-card .tool--full{display:none}}
+/* الجوال: الأدوات صف واحد في أسفل الشاشة من الحافة إلى الحافة فلا تغطي من لافتات الجذور اسمًا، وسطر من جمع الشجرة فوقها. وبالعرض مربع كما على الشاشة الواسعة و«توسيط» بجانبه لأنها قصيرة */
+@media (max-width:599.98px) and (min-height:26.01rem),(max-width:599.98px) and (orientation:portrait){
+  .tools{--fz-target:48px;--fz-space-1:4px;--fz-space-2:8px;--fz-text-sm:min(1.125rem,5vw);--fz-gutter:max(min(1.25rem,5.6vw),var(--safe-x));inset-inline-start:var(--fz-gutter);grid-template-columns:repeat(4,minmax(var(--fz-target),1fr)) minmax(max-content,1.6fr)} /* بالبكسل: من كبّر خط متصفحه تبقى له الأزرار الخمسة كلها في الشاشة */
+  #z-all{grid-area:1/5} #z-in{grid-area:2/1} #z-out{grid-area:2/2} #save{grid-area:2/3} #find{grid-area:2/4} #stats{grid-area:2/5}
+  .save{inset-block-end:calc(var(--fz-target) + var(--fz-space-2));inset-inline-end:0;max-block-size:calc(var(--room) - var(--fz-target) - var(--fz-space-2))}
+  .origin{inset-block-end:calc(max(var(--fz-space-3),var(--safe-b)) + var(--fz-target) + var(--fz-space-2));max-inline-size:calc(100% - 2*var(--fz-gutter))}
+}
+@media (max-width:22.49rem){.hint{inset-block-start:calc(var(--fz-space-3) + var(--fz-target) + var(--fz-space-1));inset-inline:var(--fz-gutter)}}
+@media (max-width:339.98px){#tools{inset-inline:min(var(--fz-space-3),12px)}.tool--word{font-size:min(var(--fz-text-xs),5vw);padding-inline:0}}
+@media (max-width:319.98px) and (orientation:portrait){.tools{--fz-target:14vw;--fz-space-2:1.5vw}} /* صفحة مكبّرة لا جوال أصغر */
+@media (max-height:26rem) and (orientation:landscape){
+  .tools{grid-template-columns:auto repeat(2,var(--fz-target))}
+  #z-all{grid-area:4/1} #z-in{grid-area:2/2} #z-out{grid-area:3/2} #save{grid-area:2/3} #find{grid-area:3/3} #stats{grid-area:4/2/auto/-1}
+}
+
+@media (max-height:30.5rem) and (orientation:landscape){.origin{display:none}} /* الجوال بالعرض لا يظهر فيه من الأرض ما يسع السطر */
+
+/* سؤال الزائر عن اسمه: نافذة في وسط الشاشة والشجرة خافتة خلفها. وفي الجوال تحت الرأس، وتصعد إلى أول الشاشة مع أول كتابة فتبقى النتائج فوق لوحة المفاتيح */
+.gate{--from:calc(var(--safe-t) + var(--head-h));--up:var(--fz-space-2);--fz-text-md:min(1.25rem,6.9vw);--fz-text-sm:min(1.125rem,6.2vw);font-size:var(--fz-text-md);margin:auto;border:var(--fz-border-strong) solid var(--fz-deep);padding:0;inline-size:min(30rem,100% - 2*var(--fz-gutter));max-inline-size:none;max-block-size:none;overflow:visible;background:var(--fz-bg);color:var(--fz-fg);touch-action:pan-x pan-y}
+.gate::backdrop{background:transparent}
+.gate[open]{animation:shown var(--fz-dur) linear}
+.gate:not(:has([aria-expanded="true"])){max-block-size:calc(100dvh - var(--up) - var(--fz-space-2));overflow:auto;overscroll-behavior:contain} /* ما زاد عن الشاشة يُنزل إليه، إلا والنتائج مفتوحة تحت الخانة */
+@keyframes shown{from{opacity:0}}
+.gate__in{display:grid;gap:var(--fz-space-4);padding:var(--fz-space-6)}
+.gate h2{font-size:var(--fz-text-2xl);line-height:1.35}
+.gate h2:focus{outline:0}
+.gate__say{line-height:1.6;text-wrap:pretty}
+.gate__ways{display:flex;flex-wrap:wrap;gap:var(--fz-space-3)}
+.gate__ways .fz-btn{flex:1 1 40%;min-inline-size:max-content;padding-inline:var(--fz-space-4)} /* متجاوران متساويان، وإذا لم يسعهما السطر فواحد تحت الآخر */
+.gate__form{display:grid;gap:var(--fz-space-3)}
+.gate .fz-field{gap:var(--fz-space-2)}
+.gate label{text-wrap:balance}
+.gate .fz-input{inline-size:100%}
+.gate .status{min-block-size:0}
+.gate .status:empty{display:none}
+.is-asking :is(.tools,.tool--full,.add,.hint,.origin){visibility:hidden}
+@media (max-width:599.98px),(max-height:30rem){
+  .is-app .gate{--from:var(--app-top)}
+  .gate{--up:calc(var(--from) + var(--fz-space-4));margin-block:var(--up) auto;transition:margin-block-start var(--fz-dur) var(--fz-ease)}
+  .gate__in{padding:var(--fz-space-4) var(--fz-space-4) var(--fz-space-5)}
+  .gate.is-up{--up:calc(env(safe-area-inset-top,0px) + var(--fz-space-2))}
+  .is-up .gate__say{display:none}
+}
+@media (max-height:30rem){.gate{--up:var(--fz-space-2)} .gate:has(form){max-block-size:calc(100dvh - 2*var(--fz-space-2));overflow:auto}}
+@media (max-height:25rem) and (orientation:landscape){.gate.is-up h2{display:none}} /* فتتسع الشاشة للنتائج */
+@media (min-width:900px){
+  .side{inset-inline-end:auto;inline-size:26rem}
+  .side__find{padding:var(--fz-space-3) var(--fz-gutter) var(--fz-space-5);border-inline-end:var(--fz-border) solid var(--fz-line)}
+  .side .card{align-self:stretch;max-block-size:none;border-block-start:0;border-inline-end:var(--fz-border) solid var(--fz-line);padding:var(--fz-space-4) var(--fz-gutter) var(--fz-space-6)}
+  .card__find{display:none}
+  .tools{--low:max(var(--fz-space-5),var(--safe-b))}
+  .tool--full,.add{inset-block-start:var(--fz-space-4)}
+  .hint{inset-block-start:calc(var(--fz-space-4) + var(--fz-target) + var(--fz-space-3));inset-inline:var(--fz-gutter) auto;max-inline-size:12rem;text-align:start}
+  .origin{inset-block-end:max(var(--fz-space-4),var(--safe-b));max-inline-size:calc(100% - 2*var(--fz-gutter) - var(--fz-target) - var(--fz-space-4))}
+}
+
+/* ---------- باب الأسرة ---------- */
+/* لمن لم يدخل: كلمة في طرف الرأس وآخر سطر في القائمة وفي روابط التذييل، وورقة الرقم السري فوق الصفحة وما تحتها خافت. وأرقامها كبيرة متباعدة تُرى كلها (js/door.js) */
+.head__door{display:none}
+.menu__door{grid-column:1/-1;border-block-start:var(--fz-border) solid var(--fz-line);color:var(--fz-accent);font-weight:700}
+.foot__door,.foot__leave{grid-column:1/-1}
+.foot__door{font-weight:700}
+.foot__leave{padding:0;border:0;background:none;text-align:start}
+@media (min-width:1100px){.head__door{grid-column:3;justify-self:end;display:flex;align-items:center;min-block-size:var(--fz-target);padding-inline:var(--fz-space-3);margin-inline-end:calc(-1*var(--fz-space-3));color:var(--fz-accent);font-size:var(--fz-text-sm);font-weight:700;white-space:nowrap}}
+.door{max-block-size:calc(100dvh - env(safe-area-inset-top,0px) - 2*var(--fz-space-2));overflow:auto;overscroll-behavior:contain}
+.door h2{text-wrap:balance}
+.door::backdrop{background:color-mix(in srgb,var(--fz-paper) 80%,transparent)}
+:is(.door,.enter) .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+:is(.door,.enter) :is(.fz-hint,.fz-error){text-wrap:balance}
+:is(.gate,.enter) .door__n{inline-size:100%;block-size:min(4rem,22.4vw);padding-inline:calc(var(--fz-space-4) + .2em) var(--fz-space-4);border:var(--fz-border-strong) solid var(--fz-fg);font-size:var(--fz-text-2xl);font-weight:700;letter-spacing:.2em;text-align:center}
+/* والخروج منه سؤال وزران (js/leave.js) */
+.door__warn{font-weight:700}
+/* الموقع كما يراه الجميع: شريط تحت كل شيء، وكل ما يقف على أسفل الشاشة يرتفع عنه */
+.is-look{--safe-b:calc(env(safe-area-inset-bottom,0px) + 3.5*var(--bar))}
+:root.is-app.is-look{--app-bottom:calc(4*var(--bar) + var(--safe-b))}
+.look{position:fixed;inset:auto 0 0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:var(--fz-space-3);block-size:calc(env(safe-area-inset-bottom,0px) + 3.5*var(--bar));padding-inline:var(--fz-gutter);padding-block-end:env(safe-area-inset-bottom,0px);border-block-start:var(--fz-border) solid var(--fz-line)}
+.look button{min-block-size:calc(3*var(--bar));margin-inline-end:calc(-1*var(--fz-space-4));padding-inline:var(--fz-space-4);border:0;background:none;color:var(--fz-mark);font-weight:700}
+/* ما لم تصل ملفاته: يظهر بعد ثوانٍ مكان «جارٍ الفتح» بلا برنامج، لأن الذي لم يصل هو البرنامج. ومن أوقف الحركة يظهر له أيضًا */
+.waits{display:grid;align-content:start}
+.waits>*{grid-area:1/1}
+.stuck{display:grid;gap:var(--fz-space-4);align-self:start;justify-items:start;background:var(--fz-bg);max-block-size:0;overflow:hidden;visibility:hidden;animation:stuck 0s 8s forwards!important}
+.stuck p{color:var(--fz-fg);font-weight:700}
+@keyframes stuck{to{max-block-size:none;overflow:visible;visibility:visible}}
+
+/* ---------- خيارات زر واحد ---------- */
+/* لوح غامق يصعد من أسفل الجوال فوق كل شيء كأنه امتداد شريط الأقسام، وعلى الشاشة الواسعة مربع عند زره. يبنيه js/ui.js */
+.opts{position:fixed;inset:auto 0 0;z-index:20;inline-size:100%;max-inline-size:none;max-block-size:calc(100dvh - env(safe-area-inset-top,0px) - var(--fz-space-3));margin:0;padding:0;border:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform var(--fz-dur) var(--fz-ease)}
+.opts::backdrop{background:transparent}
+.opts[open]{animation:rise var(--fz-dur) var(--fz-ease)}
+@keyframes rise{from{transform:translateY(100%)}}
+.opts.is-held{transition:none;animation:none}
+.opts.is-shut{display:block;animation:none}
+.opts.is-away{transform:translateY(100%)}
+.opts__in{padding-block-end:max(var(--fz-space-3),env(safe-area-inset-bottom,0px))}
+.opts__top{display:flex;align-items:center;justify-content:space-between;gap:var(--fz-space-3);min-block-size:4rem;padding-inline:var(--fz-gutter)}
+.opts h2{font-size:var(--fz-text-lg);line-height:1.4;text-wrap:balance}
+.opts h2:focus{outline:0}
+.opts__row{display:flex;align-items:center;gap:var(--fz-space-4);inline-size:100%;min-block-size:3.75rem;padding:var(--fz-space-2) var(--fz-gutter);border:0;border-block-start:var(--fz-border) solid var(--fz-line);background:none;font-weight:700;line-height:1.4;text-align:start}
+.opts__row .icon{color:var(--fz-now)}
+.opts__row[aria-current]{background:var(--fz-now);color:var(--fz-on-now)}
+.opts__row:focus-visible{outline-offset:-4px}
+.opts[aria-busy] .opts__row{cursor:progress}
+.opts--near{inset:auto;inline-size:min(21rem,100vw - 1rem);max-block-size:calc(100dvh - 1rem);touch-action:auto;transition:opacity var(--fz-dur-fast) linear}
+.opts--near[open]{animation:shown var(--fz-dur-fast) linear}
+.opts--near.is-away{transform:none;opacity:0}
+.opts--near .opts__top,.opts--near .opts__row{padding-inline:var(--fz-space-5)}
+.opts--near .opts__in{padding-block-end:0}
+
+/* البطاقة */
+.card__top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--fz-space-3)}
+.card h2{font-size:var(--fz-text-2xl);line-height:1.35;text-wrap:pretty}
+.card h2:focus{outline:0} /* عنوان يستقبل القراءة لا عنصر يُضغط */
+.card h3{font-size:var(--fz-text-md)}
+.card__find{margin-inline-start:auto}
+.is-stats .card__find,.is-choosing .card__find{display:none}
+.card__close{--fz-target:calc(3*var(--bar));display:grid;place-items:center;flex:none;inline-size:var(--fz-target);block-size:var(--fz-target);margin-inline-end:calc(-1*var(--fz-space-3));border:0;background:transparent}
+.lineage{line-height:1.5}
+.lineage{color:var(--fz-fg-muted)} /* «بن» خافتة والأسماء واضحة لأنها تُضغط */
+.card__top+.row,.lineage+.row,.card>p+.row{margin-block:var(--fz-space-2) var(--fz-space-3)}
+.lineage--full{color:inherit;line-height:1.7}
+.lineage--full:has(button){line-height:var(--fz-target)} /* أسماء تُضغط وأسماء لا تُضغط: أسطرها كلها متساوية */
+.bin{white-space:nowrap} /* «بن» مع الاسم الذي بعدها */
+.lineage button{display:inline-block;min-block-size:var(--fz-target);padding:var(--fz-space-1) 0;border:0;background:none;color:var(--fz-fg);font-weight:700}
+.card__sec{padding-block:var(--fz-space-3);border-block-start:var(--fz-border) solid var(--fz-line);display:grid;gap:var(--fz-space-2)}
+.card>:not(.card__sec)+.card__sec{margin-block-start:var(--fz-space-2)}
+.card__facts{font-size:var(--fz-text-sm);color:var(--fz-fg-muted)}
+.card .row>.fz-btn{flex:1 1 auto;padding-inline:var(--fz-space-3)} /* الأزرار تملأ سطرها فتقف على حدّي البطاقة */
+.kin{font-size:var(--fz-text-lg);font-weight:700;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:var(--fz-space-2)}
+.chips>span{align-self:center;margin-inline-end:var(--fz-space-1)}
+.chip{min-block-size:var(--fz-target);min-inline-size:var(--fz-target);padding:var(--fz-space-1) var(--fz-space-3);border:var(--fz-border) solid var(--fz-line-strong);border-radius:0;background:transparent;line-height:1.4;transition:background-color var(--fz-dur-fast) var(--fz-ease)}
+a.chip{display:inline-grid;place-items:center}
+.chip--on{background:var(--fz-now);border-color:var(--fz-now);color:var(--fz-on-now);font-weight:700}
+.more>summary{display:flex;align-items:center;gap:var(--fz-space-2);min-block-size:var(--fz-target);font-weight:700;cursor:pointer;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary .icon{transition:none}
+.more[open]>summary .icon{transform:rotate(180deg)}
+.more>.chips{padding-block-end:var(--fz-space-2)}
+.muted-n{font-weight:400;color:var(--fz-fg-muted)}
+.note{padding:var(--fz-space-3) var(--fz-space-4);border:var(--fz-border-strong) solid var(--fz-fg);font-size:var(--fz-text-sm);line-height:1.6}
+.note{display:grid;gap:var(--fz-space-2);justify-items:start;margin-block:var(--fz-space-2)}
+.card>.note+.card__sec{margin-block-start:0;border-block-start:0}
+.note b{display:block}
+.card .bars>*{grid-template-columns:min(7.5rem,44%) minmax(0,1fr);inline-size:100%}
+
+/* صفوف متتابعة يفصلها خط */
+.list{display:grid}
+.list li+li{border-block-start:var(--fz-border) solid var(--fz-line)}
+.list button,.list a{display:flex;align-items:center;justify-content:space-between;gap:var(--fz-space-3);inline-size:100%;min-block-size:var(--fz-target);padding:var(--fz-space-1) 0;border:0;background:none;text-align:start;line-height:1.5}
+.list small{font-size:var(--fz-text-xs);color:var(--fz-fg-muted)}
+.list .icon{color:var(--fz-fg-muted)}
+
+/* الإحصائيات */
+.figures{display:grid;grid-template-columns:repeat(3,1fr);text-align:center} /* كل رقم في وسط ما يصفه */
+.figures div{display:grid}
+.figures div+div{border-inline-start:var(--fz-border) solid var(--fz-line)}
+.figures dt{order:2;font-size:var(--fz-text-sm)}
+.figures dd{color:var(--fz-mark);font-size:var(--fz-text-2xl);font-weight:700;line-height:1.2}
+.looks b{text-align:end}
+.source{font-size:var(--fz-text-xs);line-height:1.7;color:var(--fz-fg-muted)}
+@media (max-width:899.98px){
+  .is-stats .card{max-block-size:none;block-size:100%;border-block-start-width:var(--fz-border)} /* الإحصائيات صفحة كاملة في الجوال */
+}
+
+/* سلّم القرابة: الجد المشترك فوق وتحته الخطان */
+.ladder{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--fz-space-3);justify-items:center;padding-block:var(--fz-space-2)}
+.ladder__top{grid-column:1/-1;position:relative}
+.ladder__fork{grid-column:1/-1;justify-self:center;inline-size:calc(50% + var(--fz-space-3)/2);block-size:var(--fz-space-4);border:var(--fz-border-strong) solid var(--fz-fg);border-block-end:0;margin-block-start:var(--fz-space-2);position:relative}
+.ladder__fork::before{content:"";position:absolute;inset-block-end:100%;inset-inline-start:calc(50% - 1px);inline-size:2px;block-size:var(--fz-space-2);background:var(--fz-fg)}
+.ladder ol{display:grid;justify-items:center;align-content:start;inline-size:100%}
+.ladder li{display:grid;justify-items:center;inline-size:100%}
+.ladder li+li::before{content:"";inline-size:2px;block-size:var(--fz-space-2);background:var(--fz-fg)}
+.ladder .chip{inline-size:100%;padding-inline:var(--fz-space-1);font-size:min(var(--fz-text-md),8vw)}
+.ladder__top .chip{min-inline-size:min(8rem,45vw)}
+
+/* ---------- صفحات النص ---------- */
+/* رأس الصفحة كجدار العنوان في المعارض: العنوان بعرض الجوال كله، وعلى الشاشة الواسعة يأخذ أكثر العرض وكلامه في الطرف الآخر على سطره الأخير.
+   يكتبه top() في pages/shell.mjs، و em عرض العنوان بوحدة خطه فيُحسب منها الحجم الذي يملأ المكان */
+.top{--share:1;padding-block:var(--fz-space-5) var(--fz-space-6)}
+.top__in{--room:calc(min(100vw,var(--fz-container)) - 2*var(--fz-gutter));display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fz-space-4)}
+.top h1{font-size:min(var(--top-size),calc(var(--room)*var(--share)*.96/var(--em)));line-height:1.25;text-wrap:balance}
+.top__side{display:grid;gap:var(--fz-space-3);align-content:end}
+.top__side p{text-wrap:balance}
+.top .shot{margin-block-start:var(--fz-space-2)}
+.top .shot img{aspect-ratio:4/3;object-fit:cover;object-position:50% 12%}
+.top.crest-gap-end{padding-block-end:calc(clamp(6rem,17vw,14rem)/2 + var(--fz-space-6))}
+@media (min-width:900px){
+  .top{--share:.64;padding-block:var(--fz-space-6) var(--fz-space-7)}
+  .top__in{grid-template-columns:auto minmax(0,1fr);gap:var(--fz-space-5) var(--fz-space-7);align-items:end;align-items:last baseline}
+  .top h1{line-height:1.3}
+  .top__side{justify-self:end}
+  .top__side .lead{font-size:var(--fz-text-xl);line-height:1.7}
+  .top__more{grid-column:1/-1}
+  .top:not(:has(.top__side)){--share:.8;--top-size:clamp(7.5rem,min(15vw,21svh),15rem)} /* لا كلام بجانبه فيأخذ مكانه */
+  /* ومعه صورة: العنوان وكلامه تحته في عمود والصورة في عمود */
+  .top--pic{--share:.56}
+  .top--pic .top__in{grid-template-columns:minmax(0,1fr) minmax(0,38%);grid-template-rows:1fr auto;row-gap:var(--fz-space-2);align-items:end}
+  .top:is(.top--pic,.fz-diagonal>*) h1{padding-block-end:.24em} /* مكان ذيل الخاء فوق الكلام الذي تحته */
+  .top--pic :is(h1,.top__side){grid-column:1;justify-self:start}
+  .top--pic .shot{grid-area:1/2/span 2;margin:0}
+  .top--pic .shot img{aspect-ratio:auto;block-size:clamp(18rem,44svh,30rem)}
+  /* ومعه الفاصل القطري: الكلام تحت العنوان في الجهة العميقة من الفاتح، فيرتفع الغامق بجانبه */
+  .fz-diagonal>.top{--share:.8;padding-block-end:calc(11.5cqi + var(--fz-space-2))}
+  .fz-diagonal>.top .top__in{grid-template-columns:minmax(0,1fr);gap:0}
+  .fz-diagonal>.top .top__side{justify-self:start}
+}
+/* عناوين الأقسام على قدر عناوين الصفحات */
+:is(.band__head,.band,.split>div)>h2,.fold__title{font-size:var(--fz-h2)}
+.band__head h2{line-height:1.3}
+@media (min-width:1200px){.band__head:has(+.chapters)>h2{font-size:var(--fz-text-4xl)}.band__head:has(+.chapters)>.lead{font-size:var(--fz-text-xl)}}
+/* خريطة أماكن الأسرة: ظل مصمت بلون النص والأسماء نص حقيقي فوقه أو بجانبه. المواضع هنا مكان على الخريطة لا اتجاه نص */
+.map{display:grid;gap:var(--fz-space-3)}
+.map__sheet{position:relative}
+.map svg{display:block;inline-size:100%;block-size:auto}
+.map__land{fill:var(--fz-deep);stroke:var(--fz-bg);stroke-width:2;vector-effect:non-scaling-stroke}
+.map__way{fill:none;stroke:var(--fz-bg);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.map__spot{fill:var(--fz-gold);stroke:var(--fz-deep);stroke-width:2;vector-effect:non-scaling-stroke}
+.map__names li{position:absolute;font-size:min(var(--fz-text-sm),5.1vw);font-weight:700;line-height:1.4;white-space:nowrap}
+.map--in{color:var(--fz-bg)}
+.map--r{transform:translate(.75rem,-50%)}
+.map--l{transform:translate(calc(-100% - .75rem),-50%)}
+.map--t{transform:translate(-50%,calc(-100% - .5rem))}
+.map__names .map__home{padding:var(--fz-space-1) var(--fz-space-3);background:var(--fz-now);color:var(--fz-on-now)}
+@media (min-width:900px){.map__names li{font-size:var(--fz-text-lg)}.map--r{transform:translate(1rem,-50%)}.map--l{transform:translate(calc(-100% - 1rem),-50%)}}
+.chapters{display:grid}
+.chapter{display:grid;gap:var(--fz-space-1);padding-block:var(--fz-space-4);border-block-start:var(--fz-border) solid var(--fz-line)}
+@media (min-width:900px){.chapter{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--fz-space-7);align-items:baseline}}
+
+/* ---------- ديرتنا ---------- */
+/* الصور بلا ألوان في ملفاتها إلا صورة الفيديو، والتعليق تحتها لا فوقها */
+.shot{display:grid;gap:var(--fz-space-2)}
+.shot img{display:block;inline-size:100%;block-size:auto;background:var(--fz-fill)}
+.shot figcaption{font-size:var(--fz-text-xs);line-height:1.6;color:var(--fz-fg-muted)}
+.story{display:grid;gap:var(--fz-space-4);align-content:start}
+.story p{max-inline-size:var(--fz-measure);text-wrap:pretty}
+.story .shot{margin-block-start:var(--fz-space-2)}
+/* الشعر وكلام الكتّاب المنقول بنصه: قاعدة واحدة في الموقع كله. أخضر على الفاتح وذهبي على الأخضر، وكذلك ما جاء داخل السطر. واللون وحده يكفي فلا خط بجانبه.
+   والبيت شطران: جنبًا إلى جنب على الشاشة الواسعة، والثاني تحت الأول في الجوال */
+.verse,.cite{color:var(--fz-mark);font-size:var(--fz-text-lg);font-weight:700;line-height:1.7}
+.cite{max-inline-size:var(--fz-measure);text-wrap:balance}
+.verse{display:grid;gap:var(--fz-space-3)}
+.verse p{display:grid;max-inline-size:none}
+.verse span+span{padding-inline-start:var(--fz-space-4)}
+q{quotes:none;color:var(--fz-mark);font-weight:700}
+@media (max-width:24.37rem){.verse,.cite{font-size:var(--fz-text-md)}}
+@media (min-width:700px){.verse p{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--fz-space-5);max-inline-size:46rem}.verse span+span{padding-inline-start:0}}
+h2+.chapters,.band__head+.chapters,.split+.chapters,.chapters+.fz-btn{margin-block-start:var(--fz-space-5)}
+.chapters:empty{display:none}
+@media (min-width:900px){.split--photo{align-items:center}}
+.sources li>*{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--fz-space-5);min-block-size:var(--fz-target);padding-block:var(--fz-space-2);line-height:1.5}
+.sources__h{font-size:var(--fz-text-lg)}
+/* حقوق الصور: سطر خافت آخر الصفحة يُفتح في مكانه */
+.rights>summary{font-size:var(--fz-text-xs);font-weight:400;color:var(--fz-fg-muted)}
+.rights>.source{margin-block-start:var(--fz-space-4)}
+
+/* ---------- شاركنا ---------- */
+.form{display:grid;gap:var(--fz-space-5);max-inline-size:var(--fz-measure)}
+.form legend{font-weight:700;padding:0;margin-block-end:var(--fz-space-2)}
+.form textarea.fz-input{min-block-size:9rem;padding-block:var(--fz-space-3);line-height:1.7;resize:vertical;inline-size:100%}
+.form .fz-input{inline-size:100%}
+.pick{display:flex;flex-wrap:wrap;gap:var(--fz-space-2)}
+.pick label{position:relative;display:block}
+.pick input{position:absolute;inset:0;inline-size:100%;block-size:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-block-size:var(--fz-target);padding-inline:var(--fz-space-4);border:var(--fz-border) solid var(--fz-line-strong)}
+.pick input:checked+span{background:var(--fz-now);border-color:var(--fz-now);color:var(--fz-on-now);font-weight:700}
+.pick input:focus-visible+span{outline:var(--fz-border-strong) solid var(--fz-fg);outline-offset:3px}
+.chosen{display:flex;align-items:center;justify-content:space-between;gap:var(--fz-space-3);padding-inline-start:var(--fz-space-4);border:var(--fz-border-strong) solid var(--fz-fg)}
+.chosen button{min-block-size:var(--fz-target);padding-inline:min(var(--fz-space-4),5vw);border:0;border-inline-start:var(--fz-border-strong) solid var(--fz-fg);background:none;font-weight:700}
+.status{min-block-size:1.8em;font-weight:700}
+/* علامة نعم أو لا وبجانبها كلامها */
+/* «ابن» أو «بنت» في أول السطر، في شاركنا ولوحة التحكم */
+.kid{display:grid;place-items:center;min-inline-size:3.75rem;background:var(--fz-accent);color:var(--fz-on);font-weight:700;line-height:1.4}
+.kid--girl{background:var(--fz-now);color:var(--fz-on-now)}
+.tick{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--fz-space-3);align-items:start}
+.tick label{display:grid;align-content:center;min-block-size:var(--fz-target);padding-block:var(--fz-space-1);line-height:1.6;cursor:pointer}
+.tick label>span{min-block-size:0}
+.tick small{font-size:var(--fz-text-sm);color:var(--fz-fg-muted)}
+.tick input{appearance:none;-webkit-appearance:none;display:grid;place-items:center;inline-size:1.75rem;block-size:1.75rem;margin:.625rem 0;border:var(--fz-border-strong) solid var(--fz-fg);border-radius:0;background:var(--fz-bg);cursor:pointer}
+.tick input:checked{background:var(--fz-accent);border-color:var(--fz-accent)}
+.tick input:checked::before{content:"";inline-size:.8rem;block-size:.4rem;margin-block-end:.2rem;border:solid var(--fz-on);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+/* كلمة المرور ومعها زر إظهارها */
+.secret{display:grid;grid-template-columns:minmax(0,1fr) auto;border:var(--fz-border) solid var(--fz-line-strong)}
+.secret .fz-input{border:0;min-inline-size:0}
+.secret .fz-input::-ms-reveal{display:none} /* زر الإظهار عندنا يكفي */
+.secret button{min-inline-size:5.5rem;min-block-size:var(--fz-target);padding-inline:var(--fz-space-3);border:0;border-inline-start:var(--fz-border) solid var(--fz-line-strong);background:none;font-size:var(--fz-text-sm)}
+.secret:has([aria-invalid]){border:var(--fz-border-strong) solid var(--fz-fg)}
+
+/* ---------- ما يطول في الجوال يُعرض أفقيًا ---------- */
+/* شريط يُسحب إلى طرفي الشاشة. و rail--phone كذلك في الجوال وحده */
+.rail{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(var(--fz-gutter)*-1);padding-inline:var(--fz-gutter);scroll-padding-inline:var(--fz-gutter)}
+.rail::-webkit-scrollbar{display:none}
+@media (min-width:900px){.rail--phone{overflow:visible;margin-inline:0;padding-inline:0}}
+/* عناوين الأقسام في شريط ويُعرض منها قسم واحد، وعلى الشاشة الواسعة تبقى متتابعة كلها. يبنيه js/sideways.js */
+.strip{display:none}
+@media (max-width:899.98px){
+  .strip{display:flex;gap:var(--fz-space-2);padding-block:var(--fz-space-2);scroll-margin-block-start:var(--fz-space-3)}
+  .strip .chip{flex:none}
+  .has-strip>[hidden]{margin:0;padding:0;border:0}
+  .has-strip>.is-on{border-block-start:0;padding-block:var(--fz-space-3) var(--fz-space-5)}
+  .has-strip>.is-on>:is(h2,h3):first-child{position:absolute;inline-size:1px;block-size:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* الزر المصمت في الشريط هو العنوان */
+}
+
+/* ---------- الضغط والتحويم ---------- */
+/* الضغط يظهر في الحال على ما ضُغط */
+:is(.back,.nav a,.menu>summary,.menu__list a,.bars a,.bars button,.list button,.list a,.tool,.card__close,.chip,.save button,.chosen button,.secret button,.arrows button,.finder__row,.opts__row):active{background:var(--fz-line);transition-duration:0s}
+:is(.nav a,.menu__list a)[aria-current]:active,.menu[open]>summary:active,.tool[aria-expanded="true"]:active,.chip--on:active,.finder__row[aria-selected="true"]:active,.opts__row[aria-current]:active{background:color-mix(in srgb,var(--fz-now) 74%,var(--fz-on-now));color:var(--fz-on-now)}
+.foot a:active,.who:active,.lineage button:active{color:var(--fz-fg-muted)}
+.far a:active,.rights>summary:active{color:var(--fz-fg)}
+/* التحويم للفأرة فقط حتى لا يعلق اللون بعد اللمس */
+@media (hover:hover){
+  .back:hover,.nav a:hover,.menu__list a:hover,.bars a:hover,.bars button:hover,.list button:hover,.list a:hover,.tool:hover,.card__close:hover,.chip:hover,.save button:hover,.chosen button:hover,.secret button:hover,.opts__row:hover{background:var(--fz-fill)}
+  .nav a[aria-current]:hover,.menu__list a[aria-current]:hover,.tool[aria-expanded="true"]:hover,.chip--on:hover,.opts__row[aria-current]:hover{background:color-mix(in srgb,var(--fz-now) 86%,var(--fz-on-now))}
+  .foot__nav :is(a,button):hover,.who:hover{color:var(--fz-fg-muted)}
+  .foot__small a:hover,.rights>summary:hover{color:var(--fz-fg)}
+  .lineage button:hover{color:var(--fz-fg-muted)}
+}

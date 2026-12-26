@@ -1,0 +1,223 @@
+/* أخبار الأسرة: البطاقة القصيرة، وقائمة الصفحة، والخبر كاملًا. البطاقة نفسها في الرئيسية وأول صفحة الأخبار ولوحة التحكم */
+.news__one{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fz-space-6);padding-block:var(--fz-space-5) var(--fz-space-7)}
+.news__one>.row{justify-content:center}
+.news{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fz-space-6)}
+.news>.fz-error:empty{display:none}
+.news>.fz-btn{justify-self:center} /* باب هذا الخبر أو بقية الأخبار */
+/* في التطبيق اسم الصفحة في شريطه، فيبدأ أول خبر من تحته */
+.is-app .news__head{padding-block:0 var(--fz-space-5)!important}
+.is-app .news__head .top__side,.news__front:has(.news__none) .top__side{display:none}
+.is-app .news__one{padding-block-end:var(--fz-space-6)}
+
+/* ---------- من القائمة إلى الخبر ومنه إليها ---------- */
+/* ما يُترك يخفت في مكانه، وما يُفتح يدخل من جهته */
+.news__front.is-gone,.news__one.is-gone{position:fixed;inset-inline:0;pointer-events:none;animation:news-out 120ms linear both}
+:is(.news__front,.news__one).is-in{animation:news-in var(--fz-dur) var(--fz-ease) both}
+:is(.news__front,.news__one).is-back{animation:news-back var(--fz-dur) var(--fz-ease) both}
+.news__in.is-new{animation:news-fade 200ms linear both}
+@keyframes news-out{to{opacity:0}}
+@keyframes news-fade{from{opacity:0}}
+@keyframes news-in{from{opacity:0;transform:translateX(calc(-1*var(--fz-space-7)))}}
+@keyframes news-back{from{opacity:0;transform:translateX(var(--fz-space-7))}}
+/* الصورة تظهر بهدوء في مكانها المحجوز */
+.nrow__pic img,.ncard__side>img,.news__pic img{transition:opacity var(--fz-dur) linear}
+img.is-late{opacity:0}
+
+/* ---------- قائمة الأخبار ---------- */
+.news__rest{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fz-space-4)}
+.news__rest>.fz-btn{justify-self:center}
+.news__pick{flex-wrap:nowrap;padding-block:var(--fz-space-1)}
+.news__pick label{flex:none}
+.news__pick span{white-space:nowrap}
+.news__pick label:active span{background:var(--fz-line)}
+.news__pick label:active input:checked+span{background:color-mix(in srgb,var(--fz-now) 74%,var(--fz-on-now))}
+.news__month+.news__month{margin-block-start:var(--fz-space-5)}
+.news__month h2{padding-block-end:var(--fz-space-1);font-size:var(--fz-text-md);line-height:1.6}
+.nrows>li+li,.is-titled>.nrows{border-block-start:var(--fz-border) solid var(--fz-line)}
+.nrow{--pic:6rem;position:relative;display:grid;grid-template-columns:var(--pic) minmax(0,1fr);gap:var(--fz-space-4);align-items:center;margin-inline:calc(var(--fz-space-3)*-1);padding:var(--fz-space-4) var(--fz-space-3)}
+.nrow__pic{position:relative;display:grid;place-items:center;inline-size:var(--pic);aspect-ratio:1;overflow:hidden;background:var(--fz-fill);color:var(--fz-mark)}
+.nrow__pic img{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover;filter:grayscale(1)}
+.nrow__pic .icon{inline-size:42%;block-size:42%}
+.nrow__pic p{font-size:var(--fz-text-xs);line-height:1.6;text-align:center}
+.nrow__pic.fz-inverse{background:var(--fz-ink);color:var(--fz-paper)}
+.nrow__say{display:grid;gap:var(--fz-space-1)}
+.nrow__line{display:flex;flex-wrap:wrap;gap:0 var(--fz-space-3);font-size:var(--fz-text-xs);line-height:1.5;color:var(--fz-fg-muted)}
+.nrow__line b{color:var(--fz-mark)}
+.nrow--calm .nrow__line b{color:var(--fz-fg)}
+.nrow h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-block-end:calc(var(--fz-space-1)*-1);padding-block-end:var(--fz-space-1);font-size:var(--fz-text-md);line-height:1.5;overflow-wrap:anywhere} /* ذيل الياء في آخر سطر لا يُقص */
+.nrow__text{display:none}
+.nrow:active{background:var(--fz-line)}
+@media (hover:hover){.nrow:hover{background:var(--fz-fill)}}
+@media (max-width:374.98px){.nrow{--pic:5rem;gap:var(--fz-space-3)}}
+@media (min-width:900px){
+  .news{gap:var(--fz-space-7)}
+  .news__rest{gap:var(--fz-space-5)}
+  .news__month.is-titled{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--fz-space-6)}
+  .news__month h2{position:sticky;inset-block-start:calc(var(--head-h) + var(--safe-t));align-self:start;padding-block:var(--fz-space-4);font-size:var(--fz-text-xl);line-height:1.4} /* اسم الشهر يبقى بجانب أخباره */
+  .nrow{--pic:7.5rem;gap:var(--fz-space-5)}
+  .nrow__line{font-size:var(--fz-text-sm)}
+  .nrow h3{font-size:var(--fz-text-lg)}
+  .nrow__text{display:block;font-size:var(--fz-text-sm);line-height:1.6;color:var(--fz-fg-muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}
+
+/* آخر الصفحة: من لديه خبر يرسله. سطر واحد أهدأ من كل خبر */
+.news__ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--fz-space-3) var(--fz-space-4);margin-block:var(--fz-space-6) var(--fz-space-7);padding:var(--fz-space-4);background:var(--fz-fill)}
+.news__ask h2{font-size:var(--fz-text-md);line-height:1.5}
+/* في التطبيق تقف على آخر الشاشة إذا كانت الأخبار قليلة */
+.is-app .news__front:not(.is-gone){display:flex;flex-direction:column;min-block-size:calc(100dvh - var(--app-top) - var(--app-bottom))}
+.is-app .news__front>.fz-container{flex:1;display:flex;flex-direction:column;inline-size:100%}
+.is-app .news__ask{margin-block:auto var(--fz-space-4)}
+.is-app .news{margin-block-end:var(--fz-space-6)}
+
+/* ---------- البطاقة القصيرة ---------- */
+/* واحدة تحت الأخرى في الجوال واثنتان على الشاشة الواسعة، وإذا كان العدد فرديًا أخذ الأول السطر كله فلا يبقى مكان فارغ */
+.ncards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fz-space-4)}
+.ncards>li{display:grid;container-type:inline-size}
+@media (min-width:900px){.ncards{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--fz-space-6)}.ncards>li:first-child:nth-last-child(odd){grid-column:1/-1}}
+.ncard{--side:39cqi;--lean:5.5cqi;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--side);min-block-size:57cqi;border:var(--fz-border-strong) solid var(--fz-deep);background:var(--fz-bg)}
+.ncard__say,.ncard__side{position:relative;display:grid;align-content:center;padding:var(--fz-space-4) var(--fz-space-3)}
+.ncard__say{gap:var(--fz-space-2);padding-inline-start:var(--fz-space-4)}
+.ncard__side{gap:var(--fz-space-2);justify-items:center;text-align:center}
+.ncard .ncard__words{display:grid;font-size:var(--fz-text-xs);font-weight:400;line-height:1.6;overflow-wrap:anywhere}
+.ncard__words b{font-size:var(--fz-text-md);line-height:1.5;text-wrap:balance}
+.ncard__words>span{text-wrap:balance}
+.ncard__words b+span{margin-block-start:var(--fz-space-1)}
+.ncard__text,.ncard__date{font-size:var(--fz-text-xs);line-height:1.6;color:var(--fz-fg-muted);overflow-wrap:anywhere}
+.ncard__text{overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.when{display:grid;font-size:var(--fz-text-xs);line-height:1.6}
+.when time{font-size:var(--fz-text-xl);font-weight:700;line-height:1.4;text-wrap:balance}
+.when time span{white-space:nowrap}
+.when .is-long{font-size:var(--fz-text-lg)}
+.when small{font-size:var(--fz-text-xs);color:var(--fz-fg-muted)}
+.when.is-empty{font-size:var(--fz-text-xl);font-weight:700}
+.hour{line-height:1.6}
+.spot-place{display:grid}
+.ncard .hour,.ncard .spot-place{font-size:var(--fz-text-xs);line-height:1.5}
+.ncard .spot-place b,.ncard .rite b{text-wrap:balance}
+.ncard .ncard__side>.fz-btn{position:relative;z-index:2;justify-self:center;margin-block-start:var(--fz-space-1);padding-block:0;padding-inline:var(--fz-space-4);line-height:1.5}
+.ncard .ncard__side>.ncard__door{padding-inline:var(--fz-space-1);font-size:var(--fz-text-xs);white-space:nowrap}
+.ncard__go{position:absolute;inset:0;z-index:1}
+.ncard__go:focus-visible{outline-offset:3px}
+.rite{display:grid;gap:var(--fz-space-1)}
+.rite h3{font-size:var(--fz-text-md)}
+.ncard .rite{gap:0;font-size:var(--fz-text-xs);line-height:1.6}
+.ncard .rite h3{font-size:var(--fz-text-xs);font-weight:400}
+/* موقع الصلاة وموقع العزاء تحت نصفي البطاقة */
+.ncard:has(>.ncard__ways){grid-template-rows:1fr auto}
+.ncard__ways{grid-column:1/-1;position:relative;z-index:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--fz-space-2);padding:var(--fz-space-3)}
+.ncard__ways>.fz-btn{padding-inline:var(--fz-space-2);line-height:1.5}
+/* ما تغيّر بعد النشر: كلمتان فوق الجديد */
+.is-moved{font-weight:700;line-height:1.6;color:var(--fz-now)}
+.ncard .is-moved{font-size:var(--fz-text-xs)}
+:is(.ncard--calm,.invite--calm) .is-moved{justify-self:center;inline-size:fit-content;padding-inline:var(--fz-space-2);border:var(--fz-border) solid currentColor;color:inherit}
+/* الأفراح والدعوات: قطع الهوية المائل قائمًا بين الكلام واليوم، والغامق أعرض في أسفله */
+.ncard--cut{background:var(--fz-deep)}
+.ncard--cut::before{content:"";position:absolute;inset:0;background:var(--fz-paper);clip-path:polygon(calc(var(--side) - var(--lean)) 0,100% 0,100% 100%,calc(var(--side) + var(--lean)) 100%)}
+.ncard--cut .ncard__side{background:none;padding-inline:var(--fz-space-2) var(--fz-space-1)}
+.ncard--cut .ncard__say{padding-inline-end:calc(var(--lean) + var(--fz-space-1))}
+/* الوفاة هادئة: أسود الهوية بلا قطع ولا ذهبي */
+.ncard--calm,.invite--calm{border-color:var(--fz-ink)}
+.ncard--calm>.fz-inverse,.invite--calm>.fz-inverse{--fz-bg:var(--fz-ink);--fz-accent:var(--fz-paper);--fz-on:var(--fz-ink);--fz-mark:var(--fz-paper)}
+.ncard--plain{border:var(--fz-border) solid var(--fz-line-strong)}
+.ncard--plain .ncard__side{background:var(--fz-fill)}
+.ncard--plain .when time{color:var(--fz-mark)}
+.ncard--photo .ncard__side{padding:0}
+.ncard__side>img{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover;filter:grayscale(1)}
+/* من كبّر خط متصفحه: الموعد تحت الكلام لا بجانبه */
+@container (max-width:17.4rem){
+  .ncard{grid-template-columns:minmax(0,1fr)}
+  .ncard--cut::before{display:none}
+  .ncard--cut .ncard__say{padding-inline-end:var(--fz-space-3);background:var(--fz-paper)}
+  .ncard--photo .ncard__side{min-block-size:60cqi}
+  .ncard__ways{grid-auto-flow:row}
+}
+@container (min-width:29rem){
+  .ncard{--side:40cqi}
+  .ncard__say{gap:var(--fz-space-3);padding-inline-start:var(--fz-space-5)}
+  .ncard .ncard__words,.ncard__text,.ncard .hour,.ncard .spot-place,.when,.ncard .rite,.ncard .rite h3,.ncard .is-moved{font-size:var(--fz-text-sm)}
+  .ncard__words b{font-size:var(--fz-text-lg)}
+  .ncard .ncard__side>.ncard__door{padding-inline:var(--fz-space-4);font-size:inherit}
+  .when time,.when.is-empty{font-size:var(--fz-text-2xl)}
+  .when .is-long{font-size:var(--fz-text-xl)}
+}
+/* وحدها في السطر كله */
+@container (min-width:50rem){
+  .ncard{--side:38cqi;--lean:4cqi;min-block-size:21rem}
+  .ncard__say{padding-inline-start:var(--fz-space-7)}
+  .ncard .ncard__words{font-size:var(--fz-text-md)}
+  .ncard__words b{font-size:var(--fz-text-2xl);line-height:1.4}
+  .ncard__words b+span{margin-block-start:var(--fz-space-3)}
+  .when time,.when.is-empty,.when .is-long{font-size:var(--fz-text-3xl)}
+  .ncard .spot-place{font-size:var(--fz-text-md)}
+}
+.ncard:active:not(:has(.fz-btn:active)){outline:var(--fz-border-strong) solid var(--fz-now)}
+@media (hover:hover){.ncard:hover{outline:var(--fz-border-strong) solid var(--fz-now)}}
+
+/* ---------- الخبر كاملًا ---------- */
+.news__full{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--fz-space-6);justify-items:center}
+.news__full>.story{inline-size:min(100%,var(--fz-measure));overflow-wrap:anywhere}
+.news__full h2:focus{outline:0} /* عنوان يستقبل القراءة لا عنصر يُضغط */
+/* الطولية لا تملأ الشاشة. والمكان بمقاس الصورة قبل أن تصل */
+.news__pic{--tall:min(40rem,80svh)}
+.news__pic,.news__pic img{max-inline-size:100%}
+.news__pic img{display:block;max-block-size:var(--tall);inline-size:auto;block-size:auto;filter:grayscale(1)}
+.news__pic.is-kept{inline-size:min(100%,var(--w)*1px,var(--tall)*var(--w)/var(--h));aspect-ratio:var(--w)/var(--h);background:var(--fz-fill)}
+.news__pic.is-any{inline-size:min(100%,var(--fz-measure));aspect-ratio:4/3;background:var(--fz-fill)}
+.news__pic:is(.is-kept,.is-any) img{inline-size:100%;block-size:100%;max-block-size:none;object-fit:contain}
+.news__top{display:grid;gap:var(--fz-space-2);inline-size:min(100%,var(--fz-measure))}
+.news__kind{font-size:var(--fz-text-sm);font-weight:700;line-height:1.6;color:var(--fz-mark)}
+.news__full .news__title{font-size:var(--fz-text-2xl);text-wrap:balance;overflow-wrap:anywhere}
+.news__title b{display:block}
+.news__top .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--fz-space-3);font-size:var(--fz-text-sm)}
+.news__top .when time{font-size:inherit;font-weight:400}
+/* حافتا الصورة العريضة حافتا كلامها */
+.news__top~.news__pic{max-inline-size:var(--fz-measure)}
+@media (min-width:900px){
+  .news__full .news__title{font-size:var(--fz-text-3xl)}
+  /* والصورة الطولية بجانب كلامها، فيُقرأ وهي أمام القارئ */
+  .is-beside{grid-template-columns:minmax(0,1fr) minmax(0,26rem);grid-template-rows:auto 1fr;justify-items:start;gap:var(--fz-space-5) var(--fz-space-8)}
+  .is-beside>.news__pic{grid-area:1/2/3/3;justify-self:end}
+}
+
+/* بالفاصل القطري من الهوية: الكلام على الفاتح واليوم والمكان على الغامق، والحد حولها يجمعهما في بطاقة واحدة */
+.invite{inline-size:100%;padding:var(--fz-border-strong);text-align:center}
+.invite__say{display:grid;gap:var(--fz-space-5);justify-items:center;padding:var(--fz-space-7) var(--fz-space-4) 0}
+.invite__dua{max-inline-size:22rem;line-height:1.7;text-wrap:balance}
+.invite .invite__words{display:grid;gap:var(--fz-space-1);font-size:var(--fz-text-md);font-weight:400;line-height:1.7}
+.invite__words>span,.invite__words b{text-wrap:balance}
+.invite__words b{font-size:var(--fz-text-xl);line-height:1.45;overflow-wrap:anywhere}
+@media (min-width:420px){.invite__words b{font-size:var(--fz-text-2xl);line-height:1.4}}
+.invite__words>span:not(:first-child){margin-block-start:var(--fz-space-3)}
+.invite .who{text-decoration:none}
+.invite__when{display:grid;gap:var(--fz-space-5);justify-items:center;padding:0 var(--fz-space-4) var(--fz-space-7)}
+.invite__facts{display:grid;gap:var(--fz-space-4);justify-items:center}
+.invite .when{font-size:var(--fz-text-md)}
+.invite .when time,.invite .when.is-empty{font-size:var(--fz-text-2xl)}
+.invite .when small,.spot-place span{font-size:var(--fz-text-sm);color:var(--fz-fg-muted)}
+.invite :is(.spot-place,.rite) b{font-size:var(--fz-text-lg);line-height:1.5;text-wrap:balance}
+.invite .rite>.fz-btn{justify-self:center;margin-block-start:var(--fz-space-2)}
+.invite .rite+.rite{margin-block-start:var(--fz-space-4)}
+.invite .row{justify-content:center;justify-self:stretch}
+.invite .row>.fz-btn{flex:1 1 auto;padding-inline:var(--fz-space-3)}
+.invite--calm{border:var(--fz-border-strong) solid var(--fz-ink);padding:0}
+.invite--calm .invite__say{padding-block-end:var(--fz-space-7)}
+.invite--calm .invite__when{padding-block-start:var(--fz-space-6)}
+/* على الشاشة الواسعة: الكلام على يمين الفاصل والموعد على يساره، والفاصل يمر بينهما مهما طال الكلام */
+@media (min-width:900px){
+  .invite.fz-diagonal{position:relative;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr)}
+  .fz-diagonal.invite>:first-child{grid-area:1/1;padding:var(--fz-space-7) var(--fz-space-5) var(--fz-space-5);background:none;clip-path:none}
+  .invite.fz-diagonal::before{content:"";grid-area:1/1/2/3;margin-block-end:calc(-.58*23cqi);background:var(--fz-paper);clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 23cqi))}
+  .invite__say{position:relative}
+  .invite__dua{max-inline-size:none}
+  .fz-diagonal .invite__when{display:contents}
+  .fz-diagonal .invite__facts{grid-area:2/2;padding:var(--fz-space-2) var(--fz-space-5) var(--fz-space-7);align-content:end}
+  .invite .row>.fz-btn{flex:0 1 auto;padding-inline:var(--fz-space-5)}
+  .fz-diagonal .row{grid-area:2/1;align-self:end;padding:calc(.58*23cqi + var(--fz-space-5)) var(--fz-space-5) var(--fz-space-7)}
+  .invite--calm{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr)}
+  .invite--calm .invite__say,.invite--calm .invite__when{align-content:center;padding-block:var(--fz-space-8)}
+}
+@media (min-width:1200px){.invite .when time{font-size:var(--fz-text-3xl)}}
+
+.news__none{display:grid;gap:var(--fz-space-4);justify-items:start;padding-block:var(--fz-space-7) var(--fz-space-8)}
+.news__none p{max-inline-size:var(--fz-measure);font-size:var(--fz-text-lg);line-height:1.6;text-wrap:balance}
+.is-app .news__none>.fz-btn{justify-self:stretch} /* بعرض ما تحته كبقية أبواب التطبيق */

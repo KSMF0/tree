@@ -1,0 +1,74 @@
+/* Alfozan Design System v0.1 — انسخه كما هو، وعدّل مسارات الخطوط فقط إن لزم */
+@font-face{font-family:"XB Shafigh";src:url("../fonts/XBShafigh-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"XB Shafigh";src:url("../fonts/XBShafigh-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --fz-paper:#EEEDE8; --fz-ink:#2B2724;
+  --fz-bg:var(--fz-paper); --fz-fg:var(--fz-ink);
+  --fz-font-ar:"XB Shafigh",serif;
+  --fz-font-en:"XB Shafigh",serif; /* خط الهوية اللاتيني غير مرخص، فليس في الموقع */
+  --fz-text-xs:1rem; --fz-text-sm:1.125rem; --fz-text-md:1.25rem; --fz-text-lg:1.5rem;
+  --fz-text-xl:1.75rem; --fz-text-2xl:2.25rem; --fz-text-3xl:3rem; --fz-text-4xl:4rem;
+  --fz-leading-body:1.8; --fz-leading-heading:1.4;
+  --fz-space-1:.25rem; --fz-space-2:.5rem; --fz-space-3:.75rem; --fz-space-4:1rem; --fz-space-5:1.5rem;
+  --fz-space-6:2rem; --fz-space-7:3rem; --fz-space-8:4rem; --fz-space-9:6rem;
+  --fz-gutter:1.25rem; --fz-container:72rem; --fz-measure:38rem;
+  --fz-radius:0; --fz-border:1px; --fz-border-strong:2px; --fz-target:3rem;
+  --fz-dur-fast:150ms; --fz-dur:250ms; --fz-ease:cubic-bezier(.2,0,0,1);
+}
+@media (min-width:600px){:root{--fz-gutter:2rem}}
+@media (min-width:900px){:root{--fz-gutter:3rem}}
+.fz-inverse{--fz-bg:var(--fz-ink); --fz-fg:var(--fz-paper)}
+:root,.fz-inverse{
+  --fz-fg-muted:color-mix(in srgb,var(--fz-fg) 72%,var(--fz-bg));
+  --fz-line-strong:color-mix(in srgb,var(--fz-fg) 60%,var(--fz-bg));
+  --fz-line:color-mix(in srgb,var(--fz-fg) 22%,var(--fz-bg));
+  --fz-fill:color-mix(in srgb,var(--fz-fg) 6%,var(--fz-bg));
+  background:var(--fz-bg); color:var(--fz-fg);
+}
+
+body{margin:0;font-family:var(--fz-font-ar);font-size:var(--fz-text-md);line-height:var(--fz-leading-body);font-synthesis:none;font-kerning:none;font-variant-numeric:lining-nums;letter-spacing:0} /* مع التقنين يُسقط المتصفح آخر حرف من بعض كلمات XB Shafigh عند نهاية السطر */
+:lang(en){font-family:var(--fz-font-en)}
+h1,h2,h3{margin:0;font-weight:700;line-height:var(--fz-leading-heading)}
+h1{font-size:var(--fz-text-2xl)} h2{font-size:var(--fz-text-xl)} h3{font-size:var(--fz-text-lg)}
+@media (min-width:900px){h1{font-size:var(--fz-text-3xl)} h2{font-size:var(--fz-text-2xl)} h3{font-size:var(--fz-text-xl)}}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.4em}
+:focus-visible{outline:var(--fz-border-strong) solid var(--fz-fg);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.fz-container{max-inline-size:var(--fz-container);margin-inline:auto;padding-inline:var(--fz-gutter)}
+.fz-prose{max-inline-size:var(--fz-measure)}
+.fz-muted{color:var(--fz-fg-muted)}
+.fz-caps{font-family:var(--fz-font-en);font-size:var(--fz-text-xs);letter-spacing:.3em;text-transform:uppercase}
+
+/* الشعار: يقصّ فراغ ملف SVG المربع ويبقي حول الرسم مسافة أمان. --fz-logo-w = عرض الصندوق، والرسم 80% منه */
+.fz-logo{display:block;position:relative;overflow:hidden;inline-size:var(--fz-logo-w,12rem);aspect-ratio:5/3}
+.fz-logo--ar{aspect-ratio:2/1}
+.fz-logo>img{position:absolute;top:50%;left:50%;inline-size:156%;max-inline-size:none;transform:translate(-50%,-50%)}
+
+.fz-btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:var(--fz-target);padding:var(--fz-space-2) var(--fz-space-5);border:var(--fz-border-strong) solid var(--fz-fg);border-radius:var(--fz-radius);background:var(--fz-fg);color:var(--fz-bg);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:background-color var(--fz-dur-fast) var(--fz-ease)}
+.fz-btn:hover{background:var(--fz-fg-muted);border-color:var(--fz-fg-muted)}
+.fz-btn--secondary{background:transparent;color:var(--fz-fg)}
+.fz-btn--secondary:hover{background:var(--fz-fill);border-color:var(--fz-fg)}
+.fz-btn:disabled,.fz-btn[aria-disabled="true"]{background:var(--fz-fill);border-color:var(--fz-line);color:var(--fz-fg-muted);cursor:not-allowed}
+
+.fz-field{display:grid;gap:var(--fz-space-2)}
+.fz-field>label{font-weight:700}
+.fz-input{min-block-size:var(--fz-target);padding-inline:var(--fz-space-4);border:var(--fz-border) solid var(--fz-line-strong);border-radius:var(--fz-radius);background:transparent;color:inherit;font:inherit}
+.fz-input::placeholder{color:var(--fz-fg-muted);opacity:1}
+.fz-input[aria-invalid="true"]{border:var(--fz-border-strong) solid var(--fz-fg)}
+.fz-hint{font-size:var(--fz-text-sm);color:var(--fz-fg-muted)}
+.fz-error{font-size:var(--fz-text-sm);font-weight:700}
+
+.fz-card{padding:var(--fz-space-5);border:var(--fz-border) solid var(--fz-line)}
+.fz-divider{margin-block:var(--fz-space-6);border:0;border-block-start:var(--fz-border) solid var(--fz-line)}
+
+/* حافة القمم: عنصر بارتفاع صفر بين قسم فاتح فوقه وقسم غامق تحته، وداخله ملفا SVG مضمّنان inline */
+.fz-seam{position:relative;block-size:0}
+.fz-seam>svg{position:absolute;display:block;inline-size:clamp(6rem,17%,14rem)}
+.fz-seam>.fz-peaks{bottom:0;left:6%;color:var(--fz-ink)}
+.fz-seam>.fz-notch{top:0;right:7.5%;color:var(--fz-paper)}
+
+/* الفاصل القطري: الابن الأول فاتح وينتهي بقطع مائل، والباقي على الغامق */
+.fz-diagonal{container-type:inline-size;background:var(--fz-ink);color:var(--fz-paper)}
+.fz-diagonal>:first-child{background:var(--fz-paper);color:var(--fz-ink);padding-block-end:calc(23cqi + var(--fz-space-5));clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 23cqi))}

@@ -1,0 +1,114 @@
+/* الإرسال إلى اللجنة: التسجيل والمرفقات والتقدم. تستعمله شاركنا وعمّاتنا وكل صفحة فيها FzSend */
+.send__box{display:grid;gap:var(--fz-space-3)}
+.send__box>*{min-inline-size:0}
+.send__box .fz-error:empty,.send .fz-error:empty{display:none}
+.send__box--files>.send__add{order:-1} /* الصورة أولًا حين تكون هي المطلوبة */
+.send__more{margin-block-start:var(--fz-space-2)}
+.send>.form:empty{display:none}
+.send__panel .row>.fz-btn{flex:1 1 auto;padding-inline:var(--fz-space-3)}
+.send__go,.send__add>.fz-btn{min-inline-size:min(13rem,100%)}
+.send .chosen p{padding-block:var(--fz-space-2);line-height:1.6}
+.send .chosen button{align-self:stretch;flex:none}
+/* مربع لكل ابن أو بنت: أوله يقول أيهما، والبنت بلون ورقتها، وآخره زر الحذف، وتحته اسمه مع اسم أبيه */
+.kids{display:grid;gap:var(--fz-space-2)}
+.form .kids legend{margin-block-end:0}
+.kids>:is(.fz-hint,.kids__list){margin-block-end:var(--fz-space-1)}
+.kids__list{display:grid;gap:var(--fz-space-3)}
+.kids__list .fz-field{gap:var(--fz-space-1)}
+.kids__one{display:grid;grid-template-columns:auto minmax(0,1fr) auto;border:var(--fz-border) solid var(--fz-line-strong)}
+.kids__one .fz-input{border:0;min-inline-size:0;min-block-size:3.25rem;padding-inline:var(--fz-space-3)}
+.kids__one button{min-inline-size:4.25rem;min-block-size:var(--fz-target);padding-inline:var(--fz-space-3);border:0;background:none;font-size:var(--fz-text-sm);color:var(--fz-fg-muted)}
+.kids__one button:active{background:var(--fz-line)}
+.kids__one:focus-within{outline:var(--fz-border) solid var(--fz-fg);border-color:var(--fz-fg)}
+.kids__one .fz-input:focus{outline:0}
+.kids__one:has([aria-invalid]){border:var(--fz-border-strong) solid var(--fz-fg)}
+.kids__more{display:grid;grid-template-columns:1fr 1fr;gap:var(--fz-space-3)}
+.kids__more .fz-btn{padding-inline:var(--fz-space-2)}
+.kids .tick{margin-block-start:var(--fz-space-2)}
+@media (max-width:599.98px){.send__go{inline-size:100%}.send__add>.fz-btn{flex:1 1 auto;min-inline-size:0;padding-inline:var(--fz-space-3)}}
+
+/* زر التسجيل: كبير وواضح لكبار السن، والمصمت في الصفحة زر الإرسال وحده */
+.send__mic{display:flex;align-items:center;gap:var(--fz-space-4);inline-size:100%;min-block-size:5.5rem;padding:var(--fz-space-3) var(--fz-space-5);border:var(--fz-border-strong) solid var(--fz-fg);border-radius:0;background:transparent;text-align:start;transition:background-color var(--fz-dur-fast) var(--fz-ease)}
+.send__mic .icon{inline-size:2.5rem;block-size:2.5rem}
+.send__mic span{display:grid}
+.send__mic b{font-size:var(--fz-text-lg);line-height:1.4}
+.send__mic small{font-size:var(--fz-text-sm);line-height:1.5;color:var(--fz-fg-muted)}
+.send__mic[aria-disabled]{cursor:progress;background:var(--fz-fill)}
+
+/* لوحة التسجيل الجاري */
+.send__panel{display:grid;gap:var(--fz-space-3);padding:var(--fz-space-5)}
+.send__top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--fz-space-4)}
+.send__state{font-size:var(--fz-text-lg);font-weight:700;line-height:1.5}
+.send__time{font-size:var(--fz-text-2xl);font-weight:700;line-height:1.3}
+.send__line{inline-size:100%;block-size:3.5rem}
+.send__hint{min-block-size:3.2em;font-size:var(--fz-text-sm);line-height:1.6}
+
+/* المرفقات */
+.send__item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--fz-space-1) var(--fz-space-4);align-items:center;padding-block:var(--fz-space-3)}
+.send__item:first-child,.send__gone:first-child{border-block-start:var(--fz-border) solid var(--fz-line)}
+.send__list{border-block-end:var(--fz-border) solid var(--fz-line)}
+.send__face,.list .send__play{display:grid;place-items:center;inline-size:4rem;block-size:4rem;padding:0}
+.send__face{object-fit:cover;background:var(--fz-fill);font-size:var(--fz-text-xs)}
+.list .send__play{justify-content:center;border:var(--fz-border-strong) solid var(--fz-fg)}
+.send__play .icon{color:inherit}
+.send__what{display:grid;line-height:1.5}
+.send__what b{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;text-align:start}
+.send__acts{grid-column:2;display:flex;flex-wrap:wrap;gap:0 var(--fz-space-5)}
+.list .send__act{inline-size:auto;min-inline-size:var(--fz-target);justify-content:start;font-size:var(--fz-text-sm);font-weight:700}
+.send__gone{display:flex;align-items:center;justify-content:space-between;gap:var(--fz-space-4);min-block-size:5.5rem;color:var(--fz-fg-muted)}
+.send__gone span{min-inline-size:0;overflow-wrap:anywhere}
+.send__gone .send__act{flex:none;color:var(--fz-fg)}
+.send__seek{grid-column:1/-1;-webkit-appearance:none;appearance:none;inline-size:100%;block-size:var(--fz-target);margin:0;background:transparent;cursor:pointer}
+.send__seek::-webkit-slider-runnable-track{block-size:2px;background:var(--fz-line-strong)}
+.send__seek::-moz-range-track{block-size:2px;background:var(--fz-line-strong)}
+.send__seek::-moz-range-progress{block-size:4px;background:var(--fz-fg)}
+.send__seek::-webkit-slider-thumb{-webkit-appearance:none;inline-size:.75rem;block-size:1.5rem;margin-block-start:calc(-.75rem + 1px);border:0;border-radius:0;background:var(--fz-fg)}
+.send__seek::-moz-range-thumb{inline-size:.75rem;block-size:1.5rem;border:0;border-radius:0;background:var(--fz-fg)}
+.send__drop{padding:var(--fz-space-6) var(--fz-space-4);background:var(--fz-fg);color:var(--fz-bg);font-weight:700;text-align:center}
+@media (min-width:600px){.send__item{grid-template-columns:auto minmax(0,1fr) auto}.send__acts{grid-column:auto}}
+
+/* التقدم والتوقف والشكر مكان الحقول */
+.send__card{padding-block:var(--fz-space-5);border-block:var(--fz-border-strong) solid var(--fz-fg);max-inline-size:var(--fz-measure)}
+.send__card:focus{outline:0} /* تستقبل القراءة ولا تُضغط */
+.send__bar{inline-size:100%;block-size:.75rem;background:var(--fz-fill);border:var(--fz-border) solid var(--fz-line-strong)}
+.send__bar i{display:block;block-size:100%;background:var(--fz-fg)}
+
+/* شاركنا: النوع ثم الحقول تحته. الأنواع اثنان في الصف في الجوال وأربعة في اللوحي، وعلى الشاشة الواسعة عمود والحقول بجانبه */
+.share{display:grid;gap:var(--fz-space-6)}
+.share__types legend{font-weight:700;padding:0;margin-block-end:var(--fz-space-2)}
+.share__types .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.share__types .pick span{block-size:100%;padding-inline:var(--fz-space-2);font-size:min(var(--fz-text-md),7.4vw);text-align:center;text-wrap:balance}
+.share__types .pick label:first-child{grid-column:span 2} /* سبعة أنواع، والأول أكثرها طلبًا */
+/* وفي الجوال سطر واحد فيه النوع المختار وتغييره، والأنواع كلها لمن لم يختر بعد */
+.share__kind{display:flex;align-items:stretch;justify-content:space-between;inline-size:100%;min-block-size:3.5rem;padding:0 var(--fz-space-4) 0 0;border:var(--fz-border-strong) solid var(--fz-fg);background:none;text-align:start}
+.share__kind>*{display:grid;align-content:center}
+.share__kind span{padding-inline:var(--fz-space-4);border-inline-start:var(--fz-border-strong) solid var(--fz-fg);font-weight:700}
+.share__kind:active{background:var(--fz-line)}
+.is-asking :is(.share__form,.share__kind),.share:not(.is-asking) .share__types .pick{display:none}
+@media (min-width:600px){.share__types .pick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.share__left{display:flex;flex-wrap:wrap;align-items:center;gap:var(--fz-space-2) var(--fz-space-4)}
+.tips li{padding-block:var(--fz-space-3);line-height:1.6}
+@media (max-width:899.98px){.share .form,.share .send__card{max-inline-size:none}}
+@media (min-width:900px){
+  .share{grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:auto 1fr;gap:0 var(--fz-space-8)}
+  .share__types{grid-column:1;grid-row:1/span 2}
+  .share__kind{display:none}
+  .share:not(.is-asking) .share__types .pick{display:grid}
+  .share__types .pick{grid-template-columns:1fr}
+  .share__types .pick label:first-child{grid-column:auto}
+  .share__types .pick span{justify-content:start;padding-inline:var(--fz-space-4);text-align:start}
+  .share__left{grid-column:2;grid-row:1;margin-block:0 var(--fz-space-6)}
+  .share__form{grid-column:2;grid-row:2}
+}
+
+/* عمّاتنا: ما يُجمع سطر متصل في الجوال فيقرب زر التسجيل، وصفوف في العمود الجانبي */
+@media (max-width:899.98px){.aunts__ask .tips{display:block;line-height:1.8}.aunts__ask .tips li{display:inline}.aunts__ask .tips li+li{border:0}.aunts__ask .tips li:not(:last-child)::after{content:"\a0·";font-weight:700}}
+.aunts__send .form,.aunts__send .send__card{max-inline-size:none}
+.aunts__ask{display:grid;gap:var(--fz-space-4);align-content:start}
+.aunts__send{display:grid;gap:var(--fz-space-5);align-content:start}
+.fold:where(.more){border-block-start:var(--fz-border) solid var(--fz-line)}
+.fold:where(.more):last-child{border-block-end:var(--fz-border) solid var(--fz-line)}
+.fold:where(.more)>summary{justify-content:space-between;min-block-size:4rem;padding-block:var(--fz-space-2)}
+.fold:where(.more) .story{padding-block:var(--fz-space-2) var(--fz-space-6)}
+:is(.send__mic,.fold:where(.more)>summary):active{background:var(--fz-line)}
+@media (hover:hover){.send__mic:hover,.fold:where(.more)>summary:hover{background:var(--fz-fill)}.list .send__act:hover{background:none;color:var(--fz-fg-muted)}}

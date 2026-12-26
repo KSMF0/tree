@@ -1,0 +1,136 @@
+/* الدائرة: العجلة والجدول وبطاقة الرئيسية. مواضع العجلة تُحسب في js/circle-wheel.js والقيم من fz.css */
+.late{font-size:var(--fz-text-sm);font-weight:400;color:var(--fz-fg-muted)}
+.circle-none{display:grid;place-items:center;min-block-size:calc(var(--fz-text-md)*var(--fz-leading-body) + 2*var(--fz-space-2) + 2*var(--fz-border-strong));font-size:var(--fz-text-sm);line-height:1.4;color:var(--fz-fg-muted)} /* بارتفاع الزر الذي يأخذ مكانه */
+
+/* ---------- كم يومًا بقي: سطر واحد والعدد فيه أكبر ما في الشاشة ---------- */
+.count{display:flex;align-items:center;justify-content:center;gap:.4em;font-size:var(--fz-text-xl);font-weight:700;line-height:1.2;white-space:nowrap}
+.count b{color:var(--fz-mark);font-size:var(--big,var(--fz-text-4xl));line-height:1;position:relative;top:.09em}
+.count__n{direction:ltr;unicode-bidi:isolate}
+.count .count__word{font-size:calc(var(--big,var(--fz-text-4xl))*.72);line-height:1.39;top:0}
+
+/* ---------- العجلة ---------- */
+/* أسماؤها تدور، فلا يتخذها المتصفح علامة يقف عندها إذا أُعيد تحميل الصفحة (overflow-anchor)
+   نصف دائرة خضراء من يمين الصفحة، والأرقام على حافتها والأسماء بجانبها. والمواضع هنا مكان على الدائرة لا اتجاه نص.
+   العجلة كلها في شاشة واحدة تحت الرأس، ويظهر من تحتها أول الجدول. --bars ما يأخذه الرأس من الشاشة، أو شريطا التطبيق */
+.wheel{position:relative;isolation:isolate;overflow-anchor:none;--bars:calc(var(--head-h,4.5rem) + var(--safe-t,0px));--least:31rem;--peek:4.75rem}
+.is-app .wheel{--bars:calc(var(--app-top) + var(--app-bottom))}
+@media (min-width:37.5rem) and (max-height:30rem){.wheel{--least:16rem;--peek:1rem}}
+.wheel__stage{position:relative;overflow:clip;display:grid;grid-template-rows:auto minmax(0,1fr) auto;block-size:var(--wheel-h,max(var(--least),100svh - var(--bars) - var(--peek)))}
+.wheel__disc{position:absolute;top:calc(var(--mid) - var(--r));left:var(--rim);inline-size:calc(2*var(--r));block-size:calc(2*var(--r));border-radius:50%;background:var(--fz-deep)}
+.wheel__names{position:relative;grid-row:2;min-block-size:0;padding-inline:var(--fz-gutter);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wheel__row{position:absolute;top:0;left:0;inline-size:0;block-size:0;white-space:nowrap;font-size:var(--size,1.0625rem);line-height:1.35}
+.wheel__row>*,.wheel__name{position:absolute;top:0;right:0}
+.wheel__row>.wheel__who{position:static;color:inherit}
+.wheel__name{font-weight:700;transform-origin:100% 50%;transition:color var(--fz-dur-fast) var(--fz-ease)}
+.is-pressed .wheel__name{color:var(--fz-mark)}
+.wheel__kin{font-size:.86em;font-weight:400}
+.wheel__who:focus-visible{outline:0}
+.wheel__who:focus-visible .wheel__name{outline:1px solid var(--fz-fg)} /* الاسم مكبّر فيكبر معه الإطار */
+.wheel__row>.wheel__n{right:auto;left:0;display:grid;place-items:center;inline-size:var(--bead);block-size:var(--bead);border:3px solid var(--fz-deep);border-radius:50%;background:color-mix(in srgb,var(--fz-now) calc(var(--lit,0)*100%),var(--fz-paper));color:color-mix(in srgb,var(--fz-on-now) calc(var(--ink,1)*100%),var(--fz-paper));font-size:calc(var(--bead)*.5);font-weight:700;line-height:1}
+.wheel__say{inline-size:var(--room,max-content);font-size:min(var(--fz-text-sm),5vw);line-height:1.5}
+@media (max-width:359.98px){.wheel__say{font-size:min(var(--fz-text-xs),5vw);line-height:calc(1.5*var(--fz-text-sm))}} /* أطول المواعيد في سطر واحد */
+.wheel__more{color:var(--fz-fg-muted)}
+.wheel__place{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+.wheel__row[inert] .wheel__say{visibility:hidden}
+/* ما يُسحب: الدائرة وأرقامها والأسماء إلى آخرها، و reach قطع لا تُرى خلف الأسماء تتبعها. وبقية الصفحة تنزل من أي مكان */
+.wheel__grip,.wheel__reach{cursor:grab}
+.wheel__grip,.wheel__reach,.wheel__name{touch-action:none}
+.wheel__reach{position:absolute;top:0;left:0;inline-size:100px;block-size:100px;transform-origin:0 0}
+.wheel__n,.wheel__say,.wheel .count{pointer-events:none} /* العدد خطه أعلى من سطره فيعلو على آخر الأسماء */
+.wheel__stage.is-held,.is-held *{cursor:grabbing}
+.wheel__grip{position:absolute;z-index:1;top:max(0px,var(--mid) - var(--r));bottom:0;right:0;inline-size:min(var(--grip),5rem);max-block-size:calc(2*var(--r));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} /* لا يبلغ أقصر الأسماء حيث تنحني الدائرة */
+.wheel__grip:focus-visible{outline:0}
+.wheel__grip:focus-visible::after{content:"";position:absolute;inset-block:0;right:0;inline-size:var(--grip);outline:var(--fz-border-strong) solid var(--fz-fg);outline-offset:-4px;pointer-events:none} /* الإطار حول ما يُرى من الدائرة كلها */
+.wheel__title{z-index:2;grid-row:1;grid-column:1;font-size:var(--fz-text-2xl);font-weight:700;line-height:var(--fz-leading-heading);padding:var(--fz-space-1) var(--fz-gutter) 0;pointer-events:none}
+.wheel__facts{z-index:2;grid-row:3;display:grid;gap:var(--fz-space-2);padding:0 var(--fz-gutter) var(--fz-space-2);text-align:center}
+.wheel__go{display:grid;gap:var(--fz-space-2)}
+.wheel.is-empty .wheel__stage{block-size:auto}
+.wheel.is-empty :is(.wheel__disc,.wheel__names,.wheel__grip){display:none}
+.wheel.is-empty .wheel__facts{text-align:start;padding-block:var(--fz-space-4)}
+/* مكان أوسع: نصف دائرة كاملة، والعنوان في وسطها */
+.wheel:not(.is-empty) .is-half{grid-template-rows:minmax(0,1fr) auto}
+.is-half:not(.is-wide){max-block-size:50rem}
+.is-half>.wheel__names{grid-row:1}
+.wheel:not(.is-empty) .is-half>.wheel__title{position:absolute;top:var(--mid);right:calc(var(--r)*.46);padding:0;transform:translate(50%,-50%);color:var(--fz-paper);font-size:var(--fz-text-3xl)}
+.is-half>.wheel__facts{grid-row:2;justify-items:center}
+.is-half .wheel__go{grid-template-columns:15rem 15rem}
+.is-half .wheel__say{font-size:var(--fz-text-md)}
+.is-half .wheel__more{font-size:var(--fz-text-sm)}
+/* الشاشة الواسعة: الأيام الباقية في الطرف الآخر على سطر المختار وتحتها الزران */
+.wheel:not(.is-empty) .is-wide{--big:6.5rem;grid-template-rows:minmax(0,1fr)}
+.is-wide>.wheel__facts{position:absolute;grid-row:auto;top:var(--mid);left:var(--side);inline-size:17rem;padding:0;gap:var(--fz-space-5);transform:translateY(-50%)}
+.is-wide .wheel__go{grid-template-columns:none;inline-size:100%}
+.is-wide>.wheel__title{font-size:var(--fz-text-4xl)!important}
+.is-wide .count{font-size:var(--fz-text-2xl)}
+/* الجوال على جنبه: كالشاشة الواسعة مصغرة، فلا ينزل العدد ولا الزران تحت الشاشة */
+.wheel:not(.is-empty) .is-low{--big:3.75rem;grid-template-rows:minmax(0,1fr)}
+.is-low>.wheel__facts{position:absolute;grid-row:auto;top:var(--mid);left:var(--side);inline-size:11.5rem;padding:0;gap:var(--fz-space-3);transform:translateY(-50%)}
+.is-low .wheel__go{grid-template-columns:none;inline-size:100%}
+.is-low .wheel__go .fz-btn{padding-inline:var(--fz-space-2)}
+.is-low>.wheel__title{font-size:var(--fz-text-lg)!important}
+.is-low .count{font-size:var(--fz-text-lg)}
+.is-low .wheel__say{font-size:var(--fz-text-sm)}
+.is-low .wheel__more{font-size:var(--fz-text-xs)}
+
+/* ---------- الجدول ---------- */
+.circle__order{padding-block-start:var(--fz-space-4);scroll-margin-block-start:var(--head-h,0px)}
+.circle__note{max-inline-size:var(--fz-measure);text-wrap:pretty}
+[data-off]{text-wrap:balance}
+.order{margin-block-start:var(--fz-space-4)}
+.order__row{display:grid;grid-template-columns:2.25rem minmax(0,1fr) auto;column-gap:var(--fz-space-3);align-items:center;min-block-size:4.5rem;padding-block:var(--fz-space-2);border-block-start:var(--fz-border) solid var(--fz-line);break-inside:avoid;line-height:1.5}
+.order__n{grid-row:1/span 2;font-size:var(--fz-text-xl);font-weight:700;color:var(--fz-mark)}
+.order__who{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--fz-space-2)}
+.order__name{font-weight:700;text-wrap:balance}
+.order__days{grid-row:1/span 2;grid-column:3;font-weight:700}
+.order__note{grid-column:2;font-size:var(--fz-text-xs);color:var(--fz-fg-muted)}
+/* الخانة كلها تفتح مكان صاحبها في الشجرة */
+.order__row{position:relative}
+a.order__name::after{content:"";position:absolute;inset:0}
+.order__row:has(a.order__name):active{background:var(--fz-line)}
+.order__row--next{padding-inline:var(--fz-space-3);margin-inline:calc(-1*var(--fz-space-3));background:var(--fz-now);border-color:var(--fz-now)}
+.order__row--next,.order__row--next :is(.order__n,.order__note,.late){color:var(--fz-on-now)}
+.order__row--next:has(a.order__name):active{background:color-mix(in srgb,var(--fz-now) 74%,var(--fz-on-now))}
+@media (min-width:900px){.order{columns:2;column-gap:var(--fz-space-8)}}
+/* دون ذلك جدول أفقي: ثلاثة مضيفين في كل عمود ويُسحب إلى من بعدهم */
+@media (max-width:899.98px){
+  .order{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-auto-columns:min(18rem,82%);column-gap:var(--fz-space-5);scroll-snap-type:x mandatory}
+  .order__row{grid-template-columns:2.25rem minmax(0,1fr);align-content:center;min-block-size:7.5rem;scroll-snap-align:start}
+  .order__row--next{scroll-margin-inline-start:calc(-1*var(--fz-space-3))}
+  .order__n{grid-row:1/span 3}
+  .order__days{grid-row:3;grid-column:2}
+}
+.circle__about{max-inline-size:var(--fz-measure)}
+
+/* ---------- البطاقة: كتلة خضراء والعدد الذهبي قلبها ---------- */
+.circle-card{container-type:inline-size}
+.circle-card__in{display:grid;gap:var(--fz-space-4);padding:var(--fz-space-5)}
+.circle-card .circle-card__in--shut{grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:var(--fz-space-4);text-align:center} /* أبقاها المالك للأسرة: اسمها وبابها */
+.circle-card__days{display:grid;justify-items:center;gap:var(--fz-space-2);--big:7.5rem}
+.circle-card__days h2{font-size:var(--fz-text-lg)}
+.circle-card__text{display:grid;gap:var(--fz-space-3);text-align:center}
+.circle-card__host{font-size:clamp(1.375rem,7cqi,var(--fz-text-2xl));font-weight:700;line-height:1.4;text-wrap:balance}
+.circle-card__name{position:relative;display:inline-block;color:inherit}
+.circle-card__name::after{content:"";position:absolute;inset:min(0px,calc((100% - var(--fz-target))/2)) 0} /* يُضغط على ارتفاع إصبع */
+.circle-card__name:active{color:var(--fz-mark)}
+.circle-card__when{line-height:1.6}
+.circle-card__when p+p{font-size:var(--fz-text-sm);color:var(--fz-fg-muted)}
+.circle-card__go .fz-btn{padding-inline:var(--fz-space-2)}
+.circle-card__go{display:grid;gap:var(--fz-space-2);margin-block-start:var(--fz-space-2)}
+@container (min-width:44rem){
+  .circle-card__in{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:var(--fz-space-6);padding:var(--fz-space-7)}
+  .circle-card .circle-card__in--shut{justify-items:center}
+  .circle-card__in--shut h2{font-size:var(--fz-text-2xl)}
+  .circle-card__days{--big:clamp(7.5rem,17.5cqi,12rem);gap:var(--fz-space-3)} /* على قدر البطاقة، فلا تصل «يومًا» بعد رقمين إلى الموعد بجانبها */
+  .circle-card__days h2{font-size:var(--fz-text-2xl)}
+  .circle-card__days .count{font-size:clamp(var(--fz-text-xl),3.6cqi,var(--fz-text-2xl))}
+  .circle-card__text{text-align:start}
+  .circle-card__host{font-size:clamp(2rem,4.4cqi,3rem)}
+  .circle-card__when p{font-size:var(--fz-text-lg)}
+  .circle-card__when p+p{font-size:var(--fz-text-md)}
+  .circle-card__go{grid-template-columns:repeat(2,minmax(0,16rem));gap:var(--fz-space-3);margin-block-start:var(--fz-space-3)}
+  .circle-card__go .circle-none{order:1;place-items:center start} /* الزر أول السطر وما لم يُضف بعده */
+}
+@media (hover:hover){
+  .order__row:not(.order__row--next):has(a.order__name):hover{background:var(--fz-fill)}
+  a.circle-card__name:hover,a.wheel__who:hover .wheel__name{color:var(--fz-mark)}
+}

@@ -1,0 +1,41 @@
+/* التقويم: الشهر وأيامه، والحقل الذي يفتحه. القيم من fz.css و site.css */
+.cal{display:grid;gap:var(--fz-space-2)}
+.cal button{touch-action:manipulation}
+.cal__kind{display:grid;grid-template-columns:1fr 1fr;border:var(--fz-border-strong) solid var(--fz-accent)}
+.cal__kind button{min-block-size:var(--fz-target);padding:0;border:0;background:none;color:var(--fz-accent);font-weight:700}
+.cal__kind [aria-pressed="true"]{background:var(--fz-accent);color:var(--fz-on)}
+.cal__top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--fz-space-2);text-align:center}
+.cal__top p{display:grid;line-height:1.4}
+.cal__top b{font-size:min(var(--fz-text-lg),6.2vw);white-space:nowrap} /* أطول الأشهر في سطر واحد على أضيق الجوالات فلا تتحرك الأيام */
+.cal__top small{font-size:var(--fz-text-xs);color:var(--fz-fg-muted)}
+.cal__step{display:grid;place-items:center;inline-size:var(--fz-target);block-size:var(--fz-target);padding:0;border:var(--fz-border-strong) solid var(--fz-accent);background:none;color:var(--fz-accent)}
+.cal__step:disabled{border-color:var(--fz-line);color:var(--fz-line-strong)}
+.cal__week,.cal__days>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal__week{font-size:var(--fz-text-xs);line-height:1.5;color:var(--fz-fg-muted);text-align:center}
+/* ستة أسابيع دائمًا حتى لا يتحرك زرّا الشهر تحت الإصبع */
+.cal__days{display:grid;align-content:start;block-size:calc(6*var(--cell));--cell:3.375rem}
+.cal__days button{position:relative;display:grid;align-content:center;justify-items:center;block-size:var(--cell);padding:0;border:0;background:none;color:inherit;line-height:1.05}
+.cal__days b{font-size:var(--fz-text-lg)}
+.cal__days small{font-size:var(--fz-text-xs);color:var(--fz-fg-muted)}
+.cal__days [aria-current]{outline:var(--fz-border-strong) solid var(--fz-accent);outline-offset:-2px}
+.cal__days [aria-selected="true"],.cal__days [aria-selected="true"] small{background:var(--fz-now);color:var(--fz-on-now)}
+.cal__days button:disabled,.cal__days button:disabled small{color:var(--fz-line);cursor:default}
+.cal__days button:focus-visible{outline:3px solid var(--fz-fg);outline-offset:-3px}
+.cal__clear{inline-size:100%}
+/* في الجوال أسفل الشاشة قريبًا من الإبهام */
+@media (max-width:599.98px){.a-panel.cal-panel{margin:auto auto 0}}
+.a-panel.cal-panel{inline-size:min(100%,30rem)}
+
+.cal-holder{position:relative}
+.cal-field{display:flex;align-items:center;justify-content:space-between;gap:var(--fz-space-3);padding-block:var(--fz-space-2);text-align:start;line-height:1.5;cursor:pointer}
+.cal-field .icon{flex:none;color:var(--fz-accent)}
+.cal-field__say{display:flex;flex-wrap:wrap;column-gap:.35em}
+.cal-field__say>span{white-space:nowrap}
+.cal-field.is-empty .cal-field__say{color:var(--fz-fg-muted)}
+.cal-pop{position:absolute;inset-block-start:calc(100% + var(--fz-space-1));inset-inline-start:0;z-index:8;inline-size:min(100%,27rem);padding:var(--fz-space-4);border:var(--fz-border-strong) solid var(--fz-fg);background:var(--fz-bg);scroll-margin-block:var(--fz-space-4)}
+
+:is(.cal-field,.cal__step,.cal__days button:not([aria-selected="true"]),.cal__kind button:not([aria-pressed="true"])):active{background:var(--fz-line)}
+.cal__days [aria-selected="true"]:active,.cal__days [aria-selected="true"]:active small{background:color-mix(in srgb,var(--fz-now) 74%,var(--fz-on-now))}
+@media (hover:hover){
+  :is(.cal__step,.cal__days button:not([aria-selected="true"]),.cal__kind button:not([aria-pressed="true"])):not(:disabled):hover{background:var(--fz-fill)}
+}
